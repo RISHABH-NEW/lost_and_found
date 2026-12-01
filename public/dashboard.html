@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Host Dashboard | Campus Lost &amp; Found</title>
+  <meta name="description" content="Campus Host dashboard for managing found items, reviewing claims, comparing private proof, and logging handovers." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Demo Role Switcher Bar -->
+  <aside class="role-banner" aria-label="Demo Role Switcher">
+    <div class="container role-banner-inner">
+      <div class="role-status-text">
+        Demo Mode: <strong id="roleBadgeCurrent">Campus Host</strong>
+      </div>
+      <div class="role-switch-btns">
+        <button id="roleBtnStudent" class="role-btn" onclick="switchDemoRole('student')" type="button">Student View</button>
+        <button id="roleBtnHost" class="role-btn active" onclick="switchDemoRole('host')" type="button">Campus Host</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Site Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-title">Campus Lost &amp; Found</span>
+        <span class="brand-subtitle">Host Review &amp; Verification Desk</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="browse.html" class="nav-link">Browse Items</a>
+        <a href="report.html" class="nav-link">Report / Claim</a>
+        <a href="dashboard.html" class="nav-link active">Host Dashboard</a>
+        <a href="login.html" class="nav-link">Login</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-primary btn-sm" onclick="openHostLogItemModal()" type="button">
+          Log Found Item
+        </button>
+        <button class="btn btn-outline btn-sm" onclick="handleClearAllRecords()" type="button" title="Clear all local demo records">
+          Clear All Records
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="container" style="padding-top: 24px; padding-bottom: 48px;">
+    
+    <!-- Browser localStorage Demo Limitation Banner -->
+    <div class="demo-storage-callout" role="note">
+      <div style="flex: 1;">
+        <strong>Demo Storage Notice:</strong> This project stores all data directly in your browser using <code>localStorage</code>. Data is saved only on this device and browser session. Reports or claims filed from another student’s phone or laptop will not automatically reach this host dashboard without a shared central database.
+      </div>
+    </div>
+
+    <!-- Host Authority & Privacy Notice -->
+    <section class="notice-box notice-privacy" style="margin-bottom: 20px;">
+      <h2 class="notice-title">Host Verification Desk</h2>
+      <p class="notice-desc">
+        Only in this Host Dashboard are claimants’ private ownership proofs, confidential finder notes, and personal contact details visible. Compare details carefully before approving claims or recording handovers.
+      </p>
+    </section>
+
+    <!-- Overview Stats: Pending, Approved, Rejected, Returned -->
+    <section class="stats-row" aria-label="Case Status Counters">
+      
+      <!-- Pending Verification -->
+      <div class="stat-card">
+        <div class="stat-info">
+          <span>Pending Cases</span>
+          <h3 id="statPendingCount" style="color: var(--warning);">0</h3>
+          <p style="font-size: 11px; color: var(--text-light); margin-top: 2px;">Awaiting verification</p>
+        </div>
+      </div>
+
+      <!-- Approved Cases -->
+      <div class="stat-card">
+        <div class="stat-info">
+          <span>Approved Cases</span>
+          <h3 id="statApprovedCount" style="color: var(--primary);">0</h3>
+          <p style="font-size: 11px; color: var(--text-light); margin-top: 2px;">Ready for handover</p>
+        </div>
+      </div>
+
+      <!-- Rejected Cases -->
+      <div class="stat-card">
+        <div class="stat-info">
+          <span>Rejected Cases</span>
+          <h3 id="statRejectedCount" style="color: var(--danger);">0</h3>
+          <p style="font-size: 11px; color: var(--text-light); margin-top: 2px;">Proof mismatch</p>
+        </div>
+      </div>
+
+      <!-- Returned / Done Cases -->
+      <div class="stat-card">
+        <div class="stat-info">
+          <span>Returned / Done</span>
+          <h3 id="statReturnedCount" style="color: var(--success);">0</h3>
+          <p style="font-size: 11px; color: var(--text-light); margin-top: 2px;">Completed handovers</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Dashboard Tabs -->
+    <div class="tabs-nav" role="tablist">
+      <button id="dashTabClaimsBtn" class="tab-btn active" onclick="switchDashTab('claims')" type="button">
+        1. Active Claims Queue
+      </button>
+      <button id="dashTabItemsBtn" class="tab-btn" onclick="switchDashTab('items')" type="button">
+        2. Active Inventory in Custody
+      </button>
+      <button id="dashTabAuditBtn" class="tab-btn" onclick="switchDashTab('audit')" type="button">
+        3. Status Update History
+      </button>
+    </div>
+
+    <!-- TAB 1: ACTIVE CLAIMS VERIFICATION QUEUE -->
+    <section id="dashClaimsSection">
+      <!-- Search & Status Filter -->
+      <div style="background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 12px 16px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <label for="claimStatusFilter" style="margin-bottom: 0; font-size: 13px;">Filter Status:</label>
+          <select id="claimStatusFilter" class="select" style="width: auto; padding: 5px 10px; font-size: 13px;" onchange="renderClaimsTable()">
+            <option value="all">All Active Cases</option>
+            <option value="Pending Verification">Pending Verification</option>
+            <option value="Approved">Approved (Ready for Handover)</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+
+          <input 
+            type="text" 
+            id="claimSearchInput" 
+            class="input" 
+            placeholder="Search claimant or item..." 
+            style="width: 220px; padding: 5px 10px; font-size: 13px;"
+            oninput="renderClaimsTable()"
+          />
+        </div>
+
+        <div style="font-size: 13px; color: var(--text-muted);">
+          Active Claims in Queue: <strong id="claimsCountLabel" style="color: var(--text-main);">0</strong>
+        </div>
+      </div>
+
+      <!-- Claims Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Claim ID</th>
+              <th>Claimant Student (Confidential)</th>
+              <th>Contact Details (Host Only)</th>
+              <th>Referenced Item</th>
+              <th>Date Filed</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="claimsTableBody">
+            <!-- Dynamically populated -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: ACTIVE FOUND ITEMS IN CUSTODY -->
+    <section id="dashItemsSection" style="display: none;">
+      <div style="background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 12px 16px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <label for="itemStatusFilter" style="margin-bottom: 0; font-size: 13px;">Filter Status:</label>
+          <select id="itemStatusFilter" class="select" style="width: auto; padding: 5px 10px; font-size: 13px;" onchange="renderItemsTable()">
+            <option value="all">All Active Inventory</option>
+            <option value="In Custody">In Custody</option>
+            <option value="Under Verification">Under Verification</option>
+          </select>
+
+          <input 
+            type="text" 
+            id="itemSearchInput" 
+            class="input" 
+            placeholder="Search item title or location..." 
+            style="width: 220px; padding: 5px 10px; font-size: 13px;"
+            oninput="renderItemsTable()"
+          />
+        </div>
+
+        <button class="btn btn-primary btn-sm" onclick="openHostLogItemModal()" type="button">
+          Log Found Item
+        </button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Item ID &amp; Photo</th>
+              <th>Item Title &amp; Location</th>
+              <th>Category</th>
+              <th>Custody Desk</th>
+              <th>Finder (Confidential)</th>
+              <th>Private Details (Host Shield)</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="itemsTableBody">
+            <!-- Dynamically populated -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: STATUS UPDATE HISTORY AUDIT LOG -->
+    <section id="dashAuditSection" style="display: none;">
+      <div style="background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 18px 20px; margin-bottom: 16px;">
+        <h3 style="font-size: 16px; margin-bottom: 4px; color: var(--text-main);">Audit History of Status Updates</h3>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">
+          Chronological record of status changes, host verification notes, record edits, and physical handovers.
+        </p>
+
+        <div id="auditTimeline" class="timeline">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SEPARATE COMPACT COMPLETED ITEMS AREA -->
+    <section id="completedArea" class="completed-area" aria-label="Completed Items Archive">
+      <div class="completed-area-header">
+        <div class="completed-area-title">
+          <span>Completed Items (Returned to Verified Students)</span>
+          <span id="completedCountPill" class="completed-count-pill">0 Completed</span>
+        </div>
+        <span style="font-size: 12px; color: var(--text-light);">Archived cases that were physically returned</span>
+      </div>
+
+      <!-- Compact Completed Cards Grid -->
+      <div id="completedGrid" class="completed-grid">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SIDE-BY-SIDE VERIFICATION & COMPARISON MODAL -->
+  <div id="compareModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-content" style="max-width: 860px;">
+      <div class="modal-header">
+        <div>
+          <h3 id="compareModalHeading" style="font-size: 17px;">Review Claim &amp; Compare Proof</h3>
+          <span style="font-size: 12px; color: var(--text-light);">Evaluate claimant’s proof against secret finder notes</span>
+        </div>
+        <button class="close-modal-btn" onclick="closeModal('compareModal')" type="button" aria-label="Close">&times;</button>
+      </div>
+
+      <!-- HOST WARNING ALERT BOX -->
+      <div class="notice-box notice-warning" style="margin-bottom: 14px; padding: 10px 14px;">
+        <div style="font-size: 13px; font-weight: 700; color: #78350f;">
+          Important: Do not approve a claim based only on the item name!
+        </div>
+        <div style="font-size: 12px; color: #92400e; line-height: 1.45;">
+          Compare the claimant's stated ownership proof against the confidential finder notes below. Look for hidden marks, engravings, stickers, scratches, or pocket contents that are not visible in public listings.
+        </div>
+      </div>
+
+      <!-- Match Candidate Selector -->
+      <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 10px 14px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+        <label for="compareFoundItemSelect" style="font-size: 13px; margin-bottom: 0;">Found Item to Compare Against:</label>
+        <select id="compareFoundItemSelect" class="select" style="max-width: 440px; font-size: 13px;" onchange="handleComparisonItemChange()">
+          <!-- Populated dynamically -->
+        </select>
+      </div>
+
+      <!-- Side by Side Comparison Layout -->
+      <div class="comparison-container">
+        
+        <!-- Left: Found Item Record with Finder's Private Markings -->
+        <div class="comparison-box box-finder">
+          <div class="comparison-header">
+            <span>Found Item Record</span>
+            <span id="compareItemBadge" class="badge badge-in-custody">In Custody</span>
+          </div>
+
+          <div class="comparison-field">
+            <strong>Item Name &amp; ID</strong>
+            <span id="compareItemTitle" style="font-weight: 600; color: var(--text-main);">Title</span>
+          </div>
+
+          <div class="comparison-field">
+            <strong>Location Found</strong>
+            <span id="compareItemLocation">Location</span>
+          </div>
+
+          <div class="comparison-field">
+            <strong>Date &amp; Time Found</strong>
+            <span id="compareItemDate">Date</span>
+          </div>
+
+          <div class="comparison-field">
+            <strong>Finder's Confidential Private Details</strong>
+            <div id="compareItemPrivateDetails" class="secret-highlight">
+              Markings
+            </div>
+          </div>
+
+          <div class="comparison-field" style="margin-top: 8px; border-top: 1px solid var(--border-subtle); padding-top: 6px;">
+            <strong>Finder Contact (Confidential)</strong>
+            <span id="compareItemFinderContact">Finder details</span>
+          </div>
+        </div>
+
+        <!-- Right: Claimant's Stated Proof of Ownership -->
+        <div class="comparison-box box-claimant">
+          <div class="comparison-header">
+            <span>Student's Lost Claim</span>
+            <span id="compareClaimBadge" class="badge badge-under-verification">Pending</span>
+          </div>
+
+          <div class="comparison-field">
+            <strong>Claimant Student</strong>
+            <span id="compareClaimantName" style="font-weight: 600; color: var(--text-main);">Name</span>
+          </div>
+
+          <div class="comparison-field">
+            <strong>Claimant Contact (Confidential)</strong>
+            <span id="compareClaimantContact">Email &amp; Phone</span>
+          </div>
+
+          <div class="comparison-field">
+            <strong>Approximate Loss Date &amp; Location</strong>
+            <span id="compareClaimLossInfo">Loss Info</span>
+          </div>
+
+          <div class="comparison-field">
+            <strong>Claimant's Stated Proof of Ownership</strong>
+            <div id="compareClaimOwnershipProof" class="secret-highlight" style="background: #f0fdf4; border-color: #bbf7d0; color: #166534;">
+              Proof
+            </div>
+          </div>
+
+          <div class="comparison-field" style="margin-top: 8px; border-top: 1px solid var(--border-subtle); padding-top: 6px;">
+            <strong>General Loss Summary</strong>
+            <span id="compareClaimSummary">Summary</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Action & Decision Form -->
+      <form id="compareDecisionForm" onsubmit="saveVerificationDecision(event)">
+        <input type="hidden" id="activeCompareClaimId" />
+
+        <div style="background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 14px;">
+          <h4 style="font-size: 14px; margin-bottom: 10px; color: var(--text-main);">
+            Host Verification Decision &amp; Audit Log
+          </h4>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="decisionStatusSelect">Set Claim Status *</label>
+              <select id="decisionStatusSelect" class="select" required>
+                <option value="Pending Verification">Pending Verification (Needs further review)</option>
+                <option value="Approved">Approved (Proof verified against secret markings)</option>
+                <option value="Rejected">Rejected (Proof contradicts secret item details)</option>
+                <option value="Returned">Returned / Done (Item physically handed over)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="hostStaffName">Reviewing Host / Staff Name *</label>
+              <input type="text" id="hostStaffName" class="input" value="Campus Safety Desk" required />
+            </div>
+          </div>
+
+          <!-- Quick Preset Notes -->
+          <div style="margin-bottom: 8px; font-size: 12px; color: var(--text-muted);">
+            <span style="font-weight: 600;">Preset Notes:</span>
+            <button type="button" class="btn btn-outline btn-sm" style="padding: 2px 7px; font-size: 11px; margin-left: 4px;" onclick="appendPresetNote('Follow-up question sent: Please describe any stickers, engravings, or hidden marks.')">Ask Hidden Mark</button>
+            <button type="button" class="btn btn-outline btn-sm" style="padding: 2px 7px; font-size: 11px; margin-left: 4px;" onclick="appendPresetNote('Follow-up question sent: Please specify exact contents inside the pouch or case.')">Ask Contents</button>
+            <button type="button" class="btn btn-outline btn-sm" style="padding: 2px 7px; font-size: 11px; margin-left: 4px;" onclick="appendPresetNote('Proof matches confidential finder records perfectly. Approved for collection at desk.')">Proof Matched</button>
+            <button type="button" class="btn btn-outline btn-sm" style="padding: 2px 7px; font-size: 11px; margin-left: 4px;" onclick="appendPresetNote('Claim rejected: Claimant description contradicts physical item.')">Proof Contradiction</button>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="hostDecisionNote">Private Verification Note *</label>
+            <textarea id="hostDecisionNote" class="textarea" required placeholder="Add host verification notes (e.g. 'Verified dorm room number matches records' or 'Claimant stated blue color; found item is black - rejected')."></textarea>
+            <div class="form-help">
+              Saved into the case update history for administrative review.
+            </div>
+          </div>
+        </div>
+
+        <!-- Case History Timeline Inside Modal -->
+        <div style="background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 14px;">
+          <h5 style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-main); margin-bottom: 6px;">
+            Case Update History for this Claim
+          </h5>
+          <div id="compareCaseTimeline" class="timeline" style="max-height: 140px; overflow-y: auto;">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('compareModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">
+            Save Verification Decision
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- HANDOVER / MARK RETURNED / DONE MODAL -->
+  <div id="handoverModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-content" style="max-width: 480px;">
+      <div class="modal-header">
+        <div>
+          <h3 id="handoverItemTitle" style="font-size: 17px;">Mark Item as Returned / Done</h3>
+          <span style="font-size: 12px; color: var(--text-light);">Log physical handover and move item to Completed list</span>
+        </div>
+        <button class="close-modal-btn" onclick="closeModal('handoverModal')" type="button" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="handoverForm" onsubmit="confirmHandover(event)">
+        <input type="hidden" id="handoverItemId" />
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.45;">
+          Confirming that this item has been physically collected by the verified student owner after checking their college photo ID. Marking it Done will remove it from active lists and move it to Completed Items.
+        </p>
+
+        <div class="form-group">
+          <label for="handoverStaffName">Staff Member Conducting Handover *</label>
+          <input type="text" id="handoverStaffName" class="input" value="Campus Safety Desk Staff" required />
+        </div>
+
+        <div class="form-group">
+          <label for="handoverNotes">Handover Note / ID Check *</label>
+          <textarea id="handoverNotes" class="textarea" required placeholder="e.g. Verified student photo ID card. Handed over at Library Desk Room 104."></textarea>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('handoverModal')">Cancel</button>
+          <button type="submit" class="btn btn-success btn-sm">
+            Mark Returned / Done
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- HOST MODAL: LOG FOUND ITEM DIRECTLY WITH PHOTO -->
+  <div id="hostLogItemModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-content" style="max-width: 640px;">
+      <div class="modal-header">
+        <div>
+          <h3 style="font-size: 17px;">Log New Found Item into Custody</h3>
+          <span style="font-size: 12px; color: var(--text-light);">Add an item with optional photo and confidential markings</span>
+        </div>
+        <button class="close-modal-btn" onclick="closeModal('hostLogItemModal')" type="button" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="hostLogItemForm" onsubmit="handleHostLogItemSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="hostNewTitle">Item Name *</label>
+            <input type="text" id="hostNewTitle" class="input" required placeholder="e.g. TI-84 Calculator, Dorm Keys on Lanyard" />
+          </div>
+
+          <div class="form-group">
+            <label for="hostNewCategory">Category *</label>
+            <select id="hostNewCategory" class="select" required>
+              <option value="electronics">Electronics &amp; Gadgets</option>
+              <option value="keys">Keys &amp; Lanyards</option>
+              <option value="cards">Student IDs &amp; Cards</option>
+              <option value="books">Books &amp; Notebooks</option>
+              <option value="wallets">Wallets &amp; Bags</option>
+              <option value="clothing">Clothing &amp; Jackets</option>
+              <option value="other">Other Campus Item</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="hostNewLocation">Location Found *</label>
+            <input type="text" id="hostNewLocation" class="input" required placeholder="e.g. Central Library 2nd floor, Science Complex" />
+          </div>
+
+          <div class="form-group">
+            <label for="hostNewLocationDetail">Specific Location Detail</label>
+            <input type="text" id="hostNewLocationDetail" class="input" placeholder="e.g. Study desk #14, hallway bench" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="hostNewDate">Date Found *</label>
+            <input type="date" id="hostNewDate" class="input" required />
+          </div>
+
+          <div class="form-group">
+            <label for="hostNewTimeFrame">Approximate Timeframe *</label>
+            <select id="hostNewTimeFrame" class="select" required>
+              <option value="Morning">Morning (8 AM - 12 PM)</option>
+              <option value="Afternoon">Afternoon (12 PM - 5 PM)</option>
+              <option value="Evening">Evening (5 PM - 10 PM)</option>
+              <option value="Night">Night</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="hostNewPublicDesc">Public Description *</label>
+          <textarea id="hostNewPublicDesc" class="textarea" required placeholder="General description shown in catalog (e.g. 'Mint green graphing calculator with white sliding cover')." style="min-height: 70px;"></textarea>
+          <div class="form-help">Visible in public search listings. Keep secret markings hidden.</div>
+        </div>
+
+        <div class="form-group" style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-left: 3px solid var(--primary); padding: 12px; border-radius: var(--radius-sm);">
+          <label for="hostNewPrivateDetails" style="color: var(--text-main);">
+            Confidential Private Details (Host Shield) *
+          </label>
+          <textarea id="hostNewPrivateDetails" class="textarea" required placeholder="Hidden marks for verification: stickers, scratches, room numbers, engraved initials, case contents." style="min-height: 70px;"></textarea>
+          <div class="form-help">Visible only to the host to verify claimants.</div>
+        </div>
+
+        <!-- Image Upload Field with Live Preview -->
+        <div class="form-group">
+          <label for="hostNewPhotoInput">Item Photo (Optional)</label>
+          <div class="photo-upload-container">
+            <input type="file" id="hostNewPhotoInput" accept="image/*" onchange="handleHostNewPhotoUpload(this)" style="display: none;" />
+            <div style="display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('hostNewPhotoInput').click()">
+                Choose Photo
+              </button>
+              <span style="font-size: 12px; color: var(--text-light);">Select image from your device. Shows preview below.</span>
+            </div>
+
+            <!-- Live Preview -->
+            <div id="hostNewPhotoPreviewWrap" class="photo-preview-wrap">
+              <img id="hostNewPhotoPreviewImg" class="photo-preview-img" src="" alt="Found item photo preview" />
+              <div class="photo-preview-info">
+                <strong>Photo Preview Ready</strong>
+                <span id="hostNewPhotoFileName">Photo selected. Will be saved with this item.</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="resetHostNewPhotoPreview()" style="color: var(--danger); border-color: var(--danger-border);">
+                Remove
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="hostNewCustodyPoint">Custody Desk Point *</label>
+            <input type="text" id="hostNewCustodyPoint" class="input" value="Central Library Safety Desk (Room 104)" required />
+          </div>
+
+          <div class="form-group">
+            <label for="hostNewFinderName">Finder Name</label>
+            <input type="text" id="hostNewFinderName" class="input" placeholder="e.g. Staff Intake or Student Name" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="hostNewFinderEmail">Finder Email (Host Only)</label>
+            <input type="email" id="hostNewFinderEmail" class="input" placeholder="e.g. finder@campus.edu" />
+          </div>
+
+          <div class="form-group">
+            <label for="hostNewFinderPhone">Finder Phone (Host Only)</label>
+            <input type="tel" id="hostNewFinderPhone" class="input" placeholder="e.g. (555) 019-2834" />
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('hostLogItemModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">
+            Save Found Item
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- HOST MODAL: EDIT FOUND ITEM RECORD (EVERY FIELD) -->
+  <div id="editItemModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-content" style="max-width: 680px;">
+      <div class="modal-header">
+        <div>
+          <h3 id="editItemModalTitle" style="font-size: 17px;">Edit Found Item Record</h3>
+          <span style="font-size: 12px; color: var(--text-light);">Modify any field, update photo, secret details, or status</span>
+        </div>
+        <button class="close-modal-btn" onclick="closeModal('editItemModal')" type="button" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="editItemForm" onsubmit="handleEditItemSubmit(event)">
+        <input type="hidden" id="editItemId" />
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editItemTitle">Item Name *</label>
+            <input type="text" id="editItemTitle" class="input" required />
+          </div>
+
+          <div class="form-group">
+            <label for="editItemCategory">Category *</label>
+            <select id="editItemCategory" class="select" required>
+              <option value="electronics">Electronics &amp; Gadgets</option>
+              <option value="keys">Keys &amp; Lanyards</option>
+              <option value="cards">Student IDs &amp; Cards</option>
+              <option value="books">Books &amp; Notebooks</option>
+              <option value="wallets">Wallets &amp; Bags</option>
+              <option value="clothing">Clothing &amp; Jackets</option>
+              <option value="other">Other Campus Item</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editItemLocation">Location Found *</label>
+            <input type="text" id="editItemLocation" class="input" required />
+          </div>
+
+          <div class="form-group">
+            <label for="editItemLocationDetail">Location Detail</label>
+            <input type="text" id="editItemLocationDetail" class="input" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editItemDate">Date Found *</label>
+            <input type="date" id="editItemDate" class="input" required />
+          </div>
+
+          <div class="form-group">
+            <label for="editItemTimeFrame">Timeframe *</label>
+            <select id="editItemTimeFrame" class="select" required>
+              <option value="Morning">Morning (8 AM - 12 PM)</option>
+              <option value="Afternoon">Afternoon (12 PM - 5 PM)</option>
+              <option value="Evening">Evening (5 PM - 10 PM)</option>
+              <option value="Night">Night</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="editItemPublicDesc">Public Description *</label>
+          <textarea id="editItemPublicDesc" class="textarea" required style="min-height: 60px;"></textarea>
+        </div>
+
+        <div class="form-group" style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-left: 3px solid var(--primary); padding: 12px; border-radius: var(--radius-sm);">
+          <label for="editItemPrivateDetails" style="color: var(--text-main);">
+            Confidential Private Details (Host Shield) *
+          </label>
+          <textarea id="editItemPrivateDetails" class="textarea" required style="min-height: 60px;"></textarea>
+        </div>
+
+        <!-- Photo Edit / Preview / Change -->
+        <div class="form-group">
+          <label>Item Photograph</label>
+          <div class="photo-upload-container">
+            <input type="file" id="editItemPhotoInput" accept="image/*" onchange="handleEditItemPhotoUpload(this)" style="display: none;" />
+            <div style="display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('editItemPhotoInput').click()">
+                Change / Upload Photo
+              </button>
+              <button type="button" id="editItemRemovePhotoBtn" class="btn btn-outline btn-sm" onclick="removeEditItemPhoto()" style="color: var(--danger); border-color: var(--danger-border); display: none;">
+                Remove Photo
+              </button>
+            </div>
+
+            <div id="editItemPhotoPreviewWrap" class="photo-preview-wrap" style="display: none; margin-top: 10px;">
+              <img id="editItemPhotoPreviewImg" class="photo-preview-img" src="" alt="Found item photo" />
+              <div class="photo-preview-info">
+                <strong>Photo Preview</strong>
+                <span id="editItemPhotoStatusText">Photo saved with record</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editItemCustodyPoint">Custody Desk Point *</label>
+            <input type="text" id="editItemCustodyPoint" class="input" required />
+          </div>
+
+          <div class="form-group">
+            <label for="editItemStatus">Status *</label>
+            <select id="editItemStatus" class="select" required>
+              <option value="In Custody">In Custody</option>
+              <option value="Under Verification">Under Verification</option>
+              <option value="Returned">Returned / Done</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editItemFinderName">Finder Name</label>
+            <input type="text" id="editItemFinderName" class="input" />
+          </div>
+
+          <div class="form-group">
+            <label for="editItemFinderEmail">Finder Email</label>
+            <input type="email" id="editItemFinderEmail" class="input" />
+          </div>
+
+          <div class="form-group">
+            <label for="editItemFinderPhone">Finder Phone</label>
+            <input type="tel" id="editItemFinderPhone" class="input" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="editItemNotes">Host Edit Notes</label>
+          <input type="text" id="editItemNotes" class="input" placeholder="e.g. Updated custody location or verified serial" />
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px; border-top: 1px solid var(--border-subtle); padding-top: 12px;">
+          <button type="button" class="btn btn-outline-danger btn-sm" onclick="triggerDeleteFromEditItem()">
+            Delete Record
+          </button>
+          
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('editItemModal')">Cancel</button>
+            <button type="submit" class="btn btn-primary btn-sm">
+              Save Changes
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- HOST MODAL: EDIT CLAIM RECORD (EVERY FIELD) -->
+  <div id="editClaimModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-content" style="max-width: 680px;">
+      <div class="modal-header">
+        <div>
+          <h3 id="editClaimModalTitle" style="font-size: 17px;">Edit Lost Item Claim</h3>
+          <span style="font-size: 12px; color: var(--text-light);">Modify claimant details, proof, linked item, notes, or status</span>
+        </div>
+        <button class="close-modal-btn" onclick="closeModal('editClaimModal')" type="button" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="editClaimForm" onsubmit="handleEditClaimSubmit(event)">
+        <input type="hidden" id="editClaimId" />
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editClaimantName">Claimant Student Name *</label>
+            <input type="text" id="editClaimantName" class="input" required />
+          </div>
+
+          <div class="form-group">
+            <label for="editClaimantEmail">Campus Email *</label>
+            <input type="email" id="editClaimantEmail" class="input" required />
+          </div>
+
+          <div class="form-group">
+            <label for="editClaimantPhone">Phone Number *</label>
+            <input type="tel" id="editClaimantPhone" class="input" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editClaimItemTitle">Item Description / Name *</label>
+            <input type="text" id="editClaimItemTitle" class="input" required />
+          </div>
+
+          <div class="form-group">
+            <label for="editClaimCategory">Category *</label>
+            <select id="editClaimCategory" class="select" required>
+              <option value="electronics">Electronics &amp; Gadgets</option>
+              <option value="keys">Keys &amp; Lanyards</option>
+              <option value="cards">Student IDs &amp; Cards</option>
+              <option value="books">Books &amp; Notebooks</option>
+              <option value="wallets">Wallets &amp; Bags</option>
+              <option value="clothing">Clothing &amp; Jackets</option>
+              <option value="other">Other Campus Item</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editClaimItemId">Linked Found Item</label>
+            <select id="editClaimItemId" class="select">
+              <option value="General Inquiry">General Inquiry (Not Linked)</option>
+              <!-- Dynamically populated with found items -->
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="editClaimLossLocation">Approximate Location Lost</label>
+            <input type="text" id="editClaimLossLocation" class="input" />
+          </div>
+
+          <div class="form-group">
+            <label for="editClaimLossDate">Approximate Date Lost</label>
+            <input type="date" id="editClaimLossDate" class="input" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="editClaimSummary">General Description</label>
+          <textarea id="editClaimSummary" class="textarea" style="min-height: 50px;"></textarea>
+        </div>
+
+        <div class="form-group" style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-left: 3px solid var(--primary); padding: 12px; border-radius: var(--radius-sm);">
+          <label for="editClaimOwnershipProof" style="color: var(--text-main);">
+            Private Proof of Ownership (Host Shield) *
+          </label>
+          <textarea id="editClaimOwnershipProof" class="textarea" required style="min-height: 60px;"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editClaimStatus">Claim Status *</label>
+            <select id="editClaimStatus" class="select" required>
+              <option value="Pending Verification">Pending Verification</option>
+              <option value="Approved">Approved</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Returned">Returned / Done</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="editClaimStaffName">Reviewing Host Staff</label>
+            <input type="text" id="editClaimStaffName" class="input" value="Campus Safety Desk" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="editClaimHostNotes">Host Verification Notes</label>
+          <textarea id="editClaimHostNotes" class="textarea" placeholder="Notes explaining verification, questions asked, or handover details." style="min-height: 60px;"></textarea>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px; border-top: 1px solid var(--border-subtle); padding-top: 12px;">
+          <button type="button" class="btn btn-outline-danger btn-sm" onclick="triggerDeleteFromEditClaim()">
+            Delete Claim
+          </button>
+          
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('editClaimModal')">Cancel</button>
+            <button type="submit" class="btn btn-primary btn-sm">
+              Save Changes
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRMATION MODAL -->
+  <div id="deleteConfirmModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-content" style="max-width: 440px;">
+      <div class="modal-header">
+        <div>
+          <h3 style="font-size: 16px; color: var(--danger);">Confirm Permanent Deletion</h3>
+          <span style="font-size: 11px; color: var(--text-light);">This action cannot be undone</span>
+        </div>
+        <button class="close-modal-btn" onclick="closeModal('deleteConfirmModal')" type="button" aria-label="Close">&times;</button>
+      </div>
+
+      <div style="padding: 10px 0;">
+        <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 12px;">
+          Are you sure you want to delete this record? It will be permanently removed from this browser’s local storage.
+        </p>
+
+        <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 13px;">
+          <div><strong>Record Type:</strong> <span id="delConfirmType">Item</span></div>
+          <div><strong>ID:</strong> <span id="delConfirmId" style="font-family: var(--font-mono); font-weight: 700;">#000</span></div>
+          <div><strong>Title / Name:</strong> <span id="delConfirmTitle">Title</span></div>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('deleteConfirmModal')">Cancel</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="executePermanentDelete()">
+          Delete Record
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOST MODAL: ATTACH / UPDATE PHOTO FOR AN EXISTING ITEM -->
+  <div id="attachPhotoModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-content" style="max-width: 440px;">
+      <div class="modal-header">
+        <div>
+          <h3 id="attachPhotoModalTitle" style="font-size: 17px;">Attach Photo to Item</h3>
+          <span style="font-size: 12px; color: var(--text-light);">Upload an image to display with this item</span>
+        </div>
+        <button class="close-modal-btn" onclick="closeModal('attachPhotoModal')" type="button" aria-label="Close">&times;</button>
+      </div>
+
+      <form onsubmit="saveAttachedPhoto(event)">
+        <input type="hidden" id="targetAttachItemId" />
+        <div class="form-group">
+          <div class="photo-upload-container">
+            <input type="file" id="attachPhotoInput" accept="image/*" onchange="handleAttachPhotoUpload(this)" style="display: none;" />
+            <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('attachPhotoInput').click()">
+              Select Image File
+            </button>
+            
+            <div id="attachPhotoPreviewWrap" class="photo-preview-wrap" style="margin-top: 10px;">
+              <img id="attachPhotoPreviewImg" class="photo-preview-img" src="" alt="Selected photo" />
+              <div class="photo-preview-info">
+                <strong>Photo Preview</strong>
+                <span>Ready to attach to item record.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('attachPhotoModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">
+            Save Photo
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-col">
+          <h4 style="color: var(--text-main); font-size: 13px; margin-bottom: 6px;">Campus Lost &amp; Found</h4>
+          <p style="line-height: 1.5; margin-bottom: 8px;">
+            Host-managed verification desk at Central Library Room 104.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="browse.html">Browse Items</a></li>
+            <li><a href="report.html?tab=found">Report Found Item</a></li>
+            <li><a href="report.html?tab=lost">Submit Lost Claim</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Demo Storage</h4>
+          <ul>
+            <li>Data saved in browser <code>localStorage</code></li>
+            <li><a href="javascript:void(0)" onclick="handleClearAllRecords()">Clear All Records (Empty Portal)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Campus Lost and Found Portal • College Project Demo</span>
+        <span>Saved in browser localStorage</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    let hostNewPhotoBase64 = '';
+    let attachedPhotoBase64 = '';
+    let editItemPhotoBase64 = '';
+
+    // Deletion tracking state
+    let pendingDeleteType = ''; // 'item' or 'claim'
+    let pendingDeleteId = '';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Ensure host view is active
+      setActiveRole('host');
+      updateRoleUI();
+
+      const today = new Date().toISOString().split('T')[0];
+      const hostNewDateInput = document.getElementById('hostNewDate');
+      if (hostNewDateInput) hostNewDateInput.value = today;
+
+      renderDashboard();
+    });
+
+    function renderDashboard() {
+      updateOverviewStats();
+      renderClaimsTable();
+      renderItemsTable();
+      renderCompletedArea();
+      renderAuditTimeline();
+    }
+
+    // Tab Switcher for Host Dashboard
+    function switchDashTab(tabName) {
+      const claimsSec = document.getElementById('dashClaimsSection');
+      const itemsSec = document.getElementById('dashItemsSection');
+      const auditSec = document.getElementById('dashAuditSection');
+
+      const claimsBtn = document.getElementById('dashTabClaimsBtn');
+      const itemsBtn = document.getElementById('dashTabItemsBtn');
+      const auditBtn = document.getElementById('dashTabAuditBtn');
+
+      claimsSec.style.display = 'none';
+      itemsSec.style.display = 'none';
+      auditSec.style.display = 'none';
+
+      claimsBtn.classList.remove('active');
+      itemsBtn.classList.remove('active');
+      auditBtn.classList.remove('active');
+
+      if (tabName === 'claims') {
+        claimsSec.style.display = 'block';
+        claimsBtn.classList.add('active');
+        renderClaimsTable();
+      } else if (tabName === 'items') {
+        itemsSec.style.display = 'block';
+        itemsBtn.classList.add('active');
+        renderItemsTable();
+      } else if (tabName === 'audit') {
+        auditSec.style.display = 'block';
+        auditBtn.classList.add('active');
+        renderAuditTimeline();
+      }
+    }
+
+    // Update Overview Stats for: Pending, Approved, Rejected, Returned
+    function updateOverviewStats() {
+      const allClaims = getAllClaims();
+      const allItems = getAllItems(true);
+
+      const pendingCount = allClaims.filter(c => c.status === 'Pending Verification').length;
+      const approvedCount = allClaims.filter(c => c.status === 'Approved').length;
+      const rejectedCount = allClaims.filter(c => c.status === 'Rejected').length;
+      
+      const returnedClaims = allClaims.filter(c => c.status === 'Returned').length;
+      const returnedItems = allItems.filter(i => i.status === 'Returned').length;
+      const returnedCount = Math.max(returnedClaims, returnedItems);
+
+      document.getElementById('statPendingCount').textContent = pendingCount;
+      document.getElementById('statApprovedCount').textContent = approvedCount;
+      document.getElementById('statRejectedCount').textContent = rejectedCount;
+      document.getElementById('statReturnedCount').textContent = returnedCount;
+    }
+
+    // Render Active Claims Table
+    function renderClaimsTable() {
+      const tbody = document.getElementById('claimsTableBody');
+      const filter = document.getElementById('claimStatusFilter').value;
+      const search = (document.getElementById('claimSearchInput').value || '').trim().toLowerCase();
+      
+      const allClaims = getAllClaims();
+      const activeClaims = allClaims.filter(c => c.status !== 'Returned');
+
+      const filtered = activeClaims.filter(c => {
+        if (filter !== 'all' && c.status !== filter) return false;
+        if (search) {
+          const nameMatch = c.claimantName.toLowerCase().includes(search);
+          const emailMatch = c.claimantEmail.toLowerCase().includes(search);
+          const itemMatch = c.itemTitle.toLowerCase().includes(search);
+          const idMatch = c.id.toLowerCase().includes(search);
+          if (!nameMatch && !emailMatch && !itemMatch && !idMatch) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('claimsCountLabel').textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" style="text-align: center; padding: 32px 16px; color: var(--text-muted);">
+              <div style="font-weight: 600; margin-bottom: 4px; color: var(--text-main);">No active claims in queue</div>
+              <p style="font-size: 13px; color: var(--text-light); max-width: 480px; margin: 0 auto;">
+                When students file ownership claims on the Report / Claim page, their reports will appear here for verification against confidential records.
+              </p>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(c => {
+        let badgeClass = 'badge-under-verification';
+        if (c.status === 'Approved') badgeClass = 'badge-approved';
+        if (c.status === 'Rejected') badgeClass = 'badge-rejected';
+
+        return `
+          <tr>
+            <td style="font-family: var(--font-mono); font-weight: 700; color: var(--text-main);">#${c.id}</td>
+            <td>
+              <strong style="color: var(--text-main);">${c.claimantName}</strong>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">
+                Proof: ${c.ownershipProof ? (c.ownershipProof.substring(0, 36) + '...') : 'None'}
+              </div>
+            </td>
+            <td>
+              <div style="font-size: 12px; color: var(--primary); font-weight: 500;">${c.claimantEmail}</div>
+              <div style="font-size: 11px; color: var(--text-light);">${c.claimantPhone || 'No phone'}</div>
+            </td>
+            <td>
+              <span style="font-weight: 600; color: var(--text-main);">${c.itemTitle}</span>
+              ${c.itemId && c.itemId.startsWith('FD-') ? `<div style="font-size: 11px; font-family: var(--font-mono); color: var(--text-light);">Ref: #${c.itemId}</div>` : '<div style="font-size: 11px; color: var(--text-light);">General Inquiry</div>'}
+            </td>
+            <td style="font-size: 12px;">${formatSimpleDate(c.createdAt)}</td>
+            <td>
+              <span class="badge ${badgeClass}">${c.status}</span>
+            </td>
+            <td>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <button class="btn btn-outline btn-sm" onclick="openCompareModal('${c.id}')" type="button" title="Review claim side-by-side with found item">
+                  Review
+                </button>
+                <button class="btn btn-outline btn-sm" onclick="openEditClaimModal('${c.id}')" type="button" title="Edit claim details">
+                  Edit
+                </button>
+                ${c.status === 'Approved' ? `
+                  <button class="btn btn-success btn-sm" onclick="openHandoverForClaim('${c.id}', '${c.itemId}', '${c.itemTitle.replace(/'/g, "\\'")}')" type="button" title="Confirm physical handover">
+                    Mark Done
+                  </button>
+                ` : ''}
+                <button class="btn btn-outline btn-sm" onclick="showCaseHistoryModal('${c.id}', '${c.itemTitle.replace(/'/g, "\\'")}')" type="button" title="View timeline">
+                  History
+                </button>
+                <button class="btn btn-outline-danger btn-sm" onclick="confirmDeleteClaim('${c.id}', '${c.itemTitle.replace(/'/g, "\\'")}')" type="button" title="Delete claim">
+                  Delete
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Render Active Found Items Table
+    function renderItemsTable() {
+      const tbody = document.getElementById('itemsTableBody');
+      const filter = document.getElementById('itemStatusFilter').value;
+      const search = (document.getElementById('itemSearchInput').value || '').trim().toLowerCase();
+      
+      const allItems = getAllItems(true); // true = host access
+      const activeItems = allItems.filter(item => item.status !== 'Returned');
+
+      const filtered = activeItems.filter(item => {
+        if (filter !== 'all' && item.status !== filter) return false;
+        if (search) {
+          const titleMatch = item.title.toLowerCase().includes(search);
+          const locMatch = item.location.toLowerCase().includes(search);
+          const idMatch = item.id.toLowerCase().includes(search);
+          if (!titleMatch && !locMatch && !idMatch) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" style="text-align: center; padding: 32px 16px; color: var(--text-muted);">
+              <div style="font-weight: 600; margin-bottom: 4px; color: var(--text-main);">No found items in custody inventory</div>
+              <p style="font-size: 13px; color: var(--text-light); max-width: 480px; margin: 0 auto 12px;">
+                Start by logging real items turned in to campus safety desks, or wait for students to report found property.
+              </p>
+              <button class="btn btn-primary btn-sm" onclick="openHostLogItemModal()" type="button">
+                Log Found Item
+              </button>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => {
+        let badgeClass = 'badge-in-custody';
+        if (item.status === 'Under Verification') badgeClass = 'badge-under-verification';
+
+        return `
+          <tr>
+            <td>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                ${item.imagePath ? `
+                  <img src="${item.imagePath}" alt="${item.title}" style="width: 36px; height: 36px; border-radius: var(--radius-sm); object-fit: cover; border: 1px solid var(--border-color); cursor: pointer;" onclick="openAttachPhotoModal('${item.id}', '${item.title.replace(/'/g, "\\'")}')" title="Click to change photo" />
+                ` : `
+                  <div style="width: 36px; height: 36px; border-radius: var(--radius-sm); background: var(--bg-subtle); border: 1px dashed var(--border-color); display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--text-light); cursor: pointer;" onclick="openAttachPhotoModal('${item.id}', '${item.title.replace(/'/g, "\\'")}')" title="Click to add photo">
+                    + Photo
+                  </div>
+                `}
+                <span style="font-family: var(--font-mono); font-weight: 700; color: var(--text-main); font-size: 12px;">#${item.id}</span>
+              </div>
+            </td>
+            <td>
+              <strong style="color: var(--text-main);">${item.title}</strong>
+              <div style="font-size: 11px; color: var(--text-muted);">${item.location} (${item.date})</div>
+            </td>
+            <td><span class="badge badge-category">${formatCategory(item.category)}</span></td>
+            <td style="font-size: 12px;">${item.custodyPoint || 'Library Desk'}</td>
+            <td>
+              <div style="font-size: 12px; font-weight: 600; color: var(--text-main);">${item.finderName || 'Anonymous'}</div>
+              <div style="font-size: 11px; color: var(--text-light);">${item.finderPhone || item.finderEmail || 'No contact'}</div>
+            </td>
+            <td style="max-width: 220px;">
+              <div style="font-size: 12px; color: var(--primary); background: #eff6ff; padding: 4px 8px; border-radius: 4px; border: 1px solid #bfdbfe; line-height: 1.35;">
+                ${item.privateDetails || 'No private notes recorded.'}
+              </div>
+            </td>
+            <td><span class="badge ${badgeClass}">${item.status}</span></td>
+            <td>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
+                <button class="btn btn-outline btn-sm" onclick="openEditItemModal('${item.id}')" type="button" title="Edit item">
+                  Edit
+                </button>
+                <button class="btn btn-success btn-sm" onclick="openHandoverModal('${item.id}', '${item.title.replace(/'/g, "\\'")}')" type="button" title="Confirm handover">
+                  Mark Done
+                </button>
+                <button class="btn btn-outline btn-sm" onclick="openAttachPhotoModal('${item.id}', '${item.title.replace(/'/g, "\\'")}')" type="button" title="Attach photo">
+                  Photo
+                </button>
+                <button class="btn btn-outline btn-sm" onclick="showCaseHistoryModal('${item.id}', '${item.title.replace(/'/g, "\\'")}')" type="button" title="View timeline">
+                  History
+                </button>
+                <button class="btn btn-outline-danger btn-sm" onclick="confirmDeleteItem('${item.id}', '${item.title.replace(/'/g, "\\'")}')" type="button" title="Delete item">
+                  Delete
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Render Completed Items Area (Visually Compact)
+    function renderCompletedArea() {
+      const container = document.getElementById('completedGrid');
+      const countPill = document.getElementById('completedCountPill');
+      if (!container) return;
+
+      const completedItems = getCompletedItems(true); // true = host access
+      if (countPill) countPill.textContent = `${completedItems.length} Completed`;
+
+      if (completedItems.length === 0) {
+        container.innerHTML = `
+          <div style="grid-column: 1 / -1; padding: 14px; text-align: center; color: var(--text-light); font-size: 12px;">
+            No items marked as completed yet. Once an item is handed over and marked "Returned / Done", it will be archived here.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = completedItems.map(item => `
+        <div class="completed-item-card">
+          ${item.imagePath ? `
+            <img src="${item.imagePath}" alt="${item.title}" class="completed-thumb" onerror="this.outerHTML='<div class=\\'completed-thumb-fallback\\'>[Item]</div>'" />
+          ` : `
+            <div class="completed-thumb-fallback" style="display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--text-light);">
+              [Item]
+            </div>
+          `}
+          
+          <div class="completed-info">
+            <div class="completed-name" title="${item.title}">
+              ${item.title} <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-light); font-weight: normal;">#${item.id}</span>
+            </div>
+            <div class="completed-date">
+              Returned on ${formatSimpleDate(item.completedAt || item.date)}
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 4px; flex-shrink: 0;">
+            <span class="badge badge-returned" style="font-size: 10px; padding: 2px 6px;">Done</span>
+            <button class="btn btn-outline btn-sm" onclick="openEditItemModal('${item.id}')" style="padding: 2px 6px; font-size: 11px;" title="Edit record">
+              Edit
+            </button>
+            <button class="btn btn-outline btn-sm" onclick="showCaseHistoryModal('${item.id}', '${item.title.replace(/'/g, "\\'")}')" style="padding: 2px 6px; font-size: 11px;" title="View history">
+              History
+            </button>
+            <button class="btn btn-outline-danger btn-sm" onclick="confirmDeleteItem('${item.id}', '${item.title.replace(/'/g, "\\'")}')" style="padding: 2px 6px; font-size: 11px;" title="Delete record">
+              Delete
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Render Audit Timeline
+    function renderAuditTimeline() {
+      const container = document.getElementById('auditTimeline');
+      const logs = getAuditLogs();
+
+      if (logs.length === 0) {
+        container.innerHTML = `<p style="color: var(--text-muted); font-size: 13px;">No audit events recorded yet.</p>`;
+        return;
+      }
+
+      container.innerHTML = logs.map(log => `
+        <div class="timeline-item">
+          <div class="timeline-time">${formatSimpleDate(log.timestamp)}<br/>${new Date(log.timestamp).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</div>
+          <div class="timeline-body">
+            <div>
+              <strong>${log.action}</strong> 
+              <span style="font-family: var(--font-mono); color: var(--primary); font-size: 12px;">[${log.targetId}]</span>
+              <span style="font-size: 11px; color: var(--text-light); margin-left: 4px;">by ${log.hostName}</span>
+            </div>
+            <p>${log.note || 'No notes provided.'}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Open Compare & Verification Modal
+    function openCompareModal(claimId) {
+      const allClaims = getAllClaims();
+      const claim = allClaims.find(c => c.id === claimId);
+      if (!claim) {
+        showToast('Claim not found', 'error');
+        return;
+      }
+
+      document.getElementById('activeCompareClaimId').value = claim.id;
+      document.getElementById('compareModalHeading').textContent = `Review Claim #${claim.id}: ${claim.itemTitle}`;
+
+      // Populate Claim details
+      document.getElementById('compareClaimantName').textContent = claim.claimantName;
+      document.getElementById('compareClaimantContact').textContent = `${claim.claimantEmail} • ${claim.claimantPhone}`;
+      document.getElementById('compareClaimLossInfo').textContent = `${claim.approxLossLocation} • Date: ${formatSimpleDate(claim.approxLossDate)}`;
+      document.getElementById('compareClaimOwnershipProof').textContent = claim.ownershipProof || 'No proof provided.';
+      document.getElementById('compareClaimSummary').textContent = claim.publicSummary || 'N/A';
+
+      const claimBadge = document.getElementById('compareClaimBadge');
+      claimBadge.textContent = claim.status;
+      let badgeClass = 'badge-under-verification';
+      if (claim.status === 'Approved') badgeClass = 'badge-approved';
+      if (claim.status === 'Rejected') badgeClass = 'badge-rejected';
+      if (claim.status === 'Returned') badgeClass = 'badge-returned';
+      claimBadge.className = `badge ${badgeClass}`;
+
+      document.getElementById('decisionStatusSelect').value = claim.status;
+      document.getElementById('hostDecisionNote').value = claim.hostNotes || '';
+
+      // Populate candidate found items selector
+      const allItems = getAllItems(true);
+      const select = document.getElementById('compareFoundItemSelect');
+      
+      if (allItems.length === 0) {
+        select.innerHTML = `<option value="">No found items logged in custody yet</option>`;
+      } else {
+        select.innerHTML = allItems.map(i => `
+          <option value="${i.id}" ${i.id === claim.itemId ? 'selected' : ''}>
+            #${i.id}: ${i.title} (${i.location}) [${i.status}]
+          </option>
+        `).join('');
+      }
+
+      // Auto pick referenced item or first match
+      let selectedItemId = claim.itemId;
+      if (!selectedItemId || !allItems.some(i => i.id === selectedItemId)) {
+        const titleMatch = allItems.find(i => i.title.toLowerCase().includes(claim.itemTitle.toLowerCase()));
+        selectedItemId = titleMatch ? titleMatch.id : (allItems[0] ? allItems[0].id : null);
+      }
+      if (selectedItemId && select.querySelector(`option[value="${selectedItemId}"]`)) {
+        select.value = selectedItemId;
+      }
+
+      renderComparedFoundItem(selectedItemId);
+      renderCaseTimelineInModal(claim.id);
+
+      openModal('compareModal');
+    }
+
+    function handleComparisonItemChange() {
+      const select = document.getElementById('compareFoundItemSelect');
+      renderComparedFoundItem(select.value);
+    }
+
+    function renderComparedFoundItem(itemId) {
+      const item = getItemById(itemId, true); // true = host access
+      if (item) {
+        document.getElementById('compareItemTitle').textContent = `${item.title} (#${item.id})`;
+        document.getElementById('compareItemLocation').textContent = `${item.location} (${item.locationDetail || 'Standard location'})`;
+        document.getElementById('compareItemDate').textContent = `${formatSimpleDate(item.date)} (${item.timeFrame || 'Morning'})`;
+        document.getElementById('compareItemPrivateDetails').textContent = item.privateDetails || 'No private markings on record.';
+        document.getElementById('compareItemFinderContact').textContent = `${item.finderName || 'Anonymous'} • ${item.finderEmail || ''} ${item.finderPhone || ''}`;
+
+        const itemBadge = document.getElementById('compareItemBadge');
+        itemBadge.textContent = item.status;
+        itemBadge.className = `badge ${item.status === 'In Custody' ? 'badge-in-custody' : (item.status === 'Returned' ? 'badge-returned' : 'badge-under-verification')}`;
+      } else {
+        document.getElementById('compareItemTitle').textContent = 'No found item selected';
+        document.getElementById('compareItemLocation').textContent = 'N/A';
+        document.getElementById('compareItemDate').textContent = 'N/A';
+        document.getElementById('compareItemPrivateDetails').textContent = 'Item not in custody inventory.';
+        document.getElementById('compareItemFinderContact').textContent = 'N/A';
+        const itemBadge = document.getElementById('compareItemBadge');
+        itemBadge.textContent = 'None';
+        itemBadge.className = 'badge';
+      }
+    }
+
+    function renderCaseTimelineInModal(claimId) {
+      const timelineEl = document.getElementById('compareCaseTimeline');
+      const logs = getCaseHistory(claimId);
+      if (logs.length === 0) {
+        timelineEl.innerHTML = `<div style="font-size: 12px; color: var(--text-light);">No previous updates recorded for this claim.</div>`;
+        return;
+      }
+      timelineEl.innerHTML = logs.map(l => `
+        <div class="timeline-item" style="padding: 6px 8px; font-size: 12px;">
+          <div class="timeline-time" style="font-size: 10px;">${formatSimpleDate(l.timestamp)}</div>
+          <div class="timeline-body">
+            <strong>${l.action}</strong> by ${l.hostName}:
+            <span style="color: var(--text-muted);">${l.note}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function appendPresetNote(text) {
+      const textarea = document.getElementById('hostDecisionNote');
+      if (textarea.value) {
+        textarea.value += ' | ' + text;
+      } else {
+        textarea.value = text;
+      }
+    }
+
+    // Save Verification Decision
+    function saveVerificationDecision(e) {
+      e.preventDefault();
+      const claimId = document.getElementById('activeCompareClaimId').value;
+      const newStatus = document.getElementById('decisionStatusSelect').value;
+      const hostNote = document.getElementById('hostDecisionNote').value;
+      const staffName = document.getElementById('hostStaffName').value;
+      const selectedItemId = document.getElementById('compareFoundItemSelect').value;
+
+      try {
+        if (selectedItemId) {
+          linkClaimToItem(claimId, selectedItemId);
+        }
+
+        updateClaimStatus(claimId, newStatus, hostNote, staffName);
+        closeModal('compareModal');
+
+        if (newStatus === 'Returned') {
+          showToast(`Claim #${claimId} marked as Returned / Done!`, 'success');
+        } else {
+          showToast(`Claim #${claimId} set to: ${newStatus}`, 'success');
+        }
+
+        renderDashboard();
+      } catch (err) {
+        showToast(err.message || 'Error updating claim', 'error');
+      }
+    }
+
+    // Open Handover / Mark Returned Modal directly for a claim
+    function openHandoverForClaim(claimId, itemId, itemTitle) {
+      const targetId = (itemId && itemId.startsWith('FD-')) ? itemId : claimId;
+      document.getElementById('handoverItemId').value = targetId;
+      document.getElementById('handoverItemTitle').textContent = `Mark Done: ${itemTitle} (#${claimId})`;
+      document.getElementById('handoverNotes').value = `Student presented college photo ID. Verified claim #${claimId}. Item physically released to owner.`;
+      openModal('handoverModal');
+    }
+
+    // Open Handover Modal for an inventory item
+    function openHandoverModal(itemId, itemTitle) {
+      document.getElementById('handoverItemId').value = itemId;
+      document.getElementById('handoverItemTitle').textContent = `Confirm Handover for #${itemId}: ${itemTitle}`;
+      document.getElementById('handoverNotes').value = `Student presented college photo ID card. Verified ownership proof confirmed. Physical custody released at desk.`;
+      openModal('handoverModal');
+    }
+
+    // Confirm Handover (Sets status to Returned / Done and moves to Completed area)
+    function confirmHandover(e) {
+      e.preventDefault();
+      const itemId = document.getElementById('handoverItemId').value;
+      const staffName = document.getElementById('handoverStaffName').value;
+      const note = document.getElementById('handoverNotes').value;
+
+      try {
+        if (itemId.startsWith('CLM-')) {
+          updateClaimStatus(itemId, 'Returned', note, staffName);
+        } else {
+          markItemReturned(itemId, note, staffName);
+        }
+        closeModal('handoverModal');
+        showToast(`Item #${itemId} marked Returned / Done and moved to Completed area!`, 'success');
+        renderDashboard();
+      } catch (err) {
+        showToast(err.message || 'Error recording handover', 'error');
+      }
+    }
+
+    // --- HOST LOG FOUND ITEM MODAL LOGIC ---
+    function openHostLogItemModal() {
+      resetHostNewPhotoPreview();
+      document.getElementById('hostLogItemForm').reset();
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('hostNewDate').value = today;
+      openModal('hostLogItemModal');
+    }
+
+    async function handleHostNewPhotoUpload(input) {
+      if (input.files && input.files[0]) {
+        try {
+          const file = input.files[0];
+          hostNewPhotoBase64 = await readImageFileAsDataUrl(file);
+          const previewWrap = document.getElementById('hostNewPhotoPreviewWrap');
+          const previewImg = document.getElementById('hostNewPhotoPreviewImg');
+          const fileNameEl = document.getElementById('hostNewPhotoFileName');
+          previewImg.src = hostNewPhotoBase64;
+          if (fileNameEl) {
+            fileNameEl.textContent = `${file.name} (~${Math.round(file.size / 1024)} KB)`;
+          }
+          previewWrap.style.display = 'flex';
+          showToast('Photo preview loaded', 'info');
+        } catch (err) {
+          showToast(err.message, 'error');
+          input.value = '';
+        }
+      }
+    }
+
+    function resetHostNewPhotoPreview() {
+      hostNewPhotoBase64 = '';
+      const input = document.getElementById('hostNewPhotoInput');
+      if (input) input.value = '';
+      const previewWrap = document.getElementById('hostNewPhotoPreviewWrap');
+      if (previewWrap) previewWrap.style.display = 'none';
+    }
+
+    function handleHostLogItemSubmit(e) {
+      e.preventDefault();
+      const title = document.getElementById('hostNewTitle').value;
+      const category = document.getElementById('hostNewCategory').value;
+      const location = document.getElementById('hostNewLocation').value;
+      const locationDetail = document.getElementById('hostNewLocationDetail').value;
+      const date = document.getElementById('hostNewDate').value;
+      const timeFrame = document.getElementById('hostNewTimeFrame').value;
+      const publicDescription = document.getElementById('hostNewPublicDesc').value;
+      const privateDetails = document.getElementById('hostNewPrivateDetails').value;
+      const custodyPoint = document.getElementById('hostNewCustodyPoint').value;
+      const finderName = document.getElementById('hostNewFinderName').value;
+      const finderEmail = document.getElementById('hostNewFinderEmail').value;
+      const finderPhone = document.getElementById('hostNewFinderPhone').value;
+
+      try {
+        const newItem = addFoundItem({
+          title,
+          category,
+          location,
+          locationDetail,
+          date,
+          timeFrame,
+          publicDescription,
+          privateDetails,
+          custodyPoint,
+          imagePath: hostNewPhotoBase64 || '',
+          finderName: finderName || 'Staff Intake',
+          finderEmail: finderEmail || '',
+          finderPhone: finderPhone || ''
+        });
+
+        closeModal('hostLogItemModal');
+        showToast(`Item #${newItem.id} logged into custody!`, 'success');
+        renderDashboard();
+      } catch (err) {
+        showToast('Error saving item: ' + err.message, 'error');
+      }
+    }
+
+    // --- HOST EDIT FOUND ITEM MODAL LOGIC ---
+    function openEditItemModal(itemId) {
+      const item = getItemById(itemId, true);
+      if (!item) {
+        showToast('Item not found', 'error');
+        return;
+      }
+
+      document.getElementById('editItemId').value = item.id;
+      document.getElementById('editItemModalTitle').textContent = `Edit Found Item: #${item.id}`;
+      document.getElementById('editItemTitle').value = item.title;
+      document.getElementById('editItemCategory').value = item.category;
+      document.getElementById('editItemLocation').value = item.location;
+      document.getElementById('editItemLocationDetail').value = item.locationDetail || '';
+      document.getElementById('editItemDate').value = item.date;
+      document.getElementById('editItemTimeFrame').value = item.timeFrame || 'Morning';
+      document.getElementById('editItemPublicDesc').value = item.publicDescription;
+      document.getElementById('editItemPrivateDetails').value = item.privateDetails;
+      document.getElementById('editItemCustodyPoint').value = item.custodyPoint;
+      document.getElementById('editItemStatus').value = item.status;
+      document.getElementById('editItemFinderName').value = item.finderName || '';
+      document.getElementById('editItemFinderEmail').value = item.finderEmail || '';
+      document.getElementById('editItemFinderPhone').value = item.finderPhone || '';
+      document.getElementById('editItemNotes').value = '';
+
+      editItemPhotoBase64 = item.imagePath || '';
+      const previewWrap = document.getElementById('editItemPhotoPreviewWrap');
+      const previewImg = document.getElementById('editItemPhotoPreviewImg');
+      const removeBtn = document.getElementById('editItemRemovePhotoBtn');
+      const statusText = document.getElementById('editItemPhotoStatusText');
+
+      if (editItemPhotoBase64) {
+        previewImg.src = editItemPhotoBase64;
+        statusText.textContent = 'Existing photograph attached';
+        previewWrap.style.display = 'flex';
+        removeBtn.style.display = 'inline-block';
+      } else {
+        previewWrap.style.display = 'none';
+        removeBtn.style.display = 'none';
+      }
+
+      openModal('editItemModal');
+    }
+
+    async function handleEditItemPhotoUpload(input) {
+      if (input.files && input.files[0]) {
+        try {
+          const file = input.files[0];
+          editItemPhotoBase64 = await readImageFileAsDataUrl(file);
+          const previewWrap = document.getElementById('editItemPhotoPreviewWrap');
+          const previewImg = document.getElementById('editItemPhotoPreviewImg');
+          const removeBtn = document.getElementById('editItemRemovePhotoBtn');
+          const statusText = document.getElementById('editItemPhotoStatusText');
+          previewImg.src = editItemPhotoBase64;
+          statusText.textContent = `New photo ready: ${file.name}`;
+          previewWrap.style.display = 'flex';
+          removeBtn.style.display = 'inline-block';
+          showToast('New photo preview ready', 'info');
+        } catch (err) {
+          showToast(err.message, 'error');
+          input.value = '';
+        }
+      }
+    }
+
+    function removeEditItemPhoto() {
+      editItemPhotoBase64 = '';
+      const input = document.getElementById('editItemPhotoInput');
+      if (input) input.value = '';
+      document.getElementById('editItemPhotoPreviewWrap').style.display = 'none';
+      document.getElementById('editItemRemovePhotoBtn').style.display = 'none';
+      showToast('Photo will be removed on save', 'info');
+    }
+
+    function handleEditItemSubmit(e) {
+      e.preventDefault();
+      const itemId = document.getElementById('editItemId').value;
+
+      try {
+        updateFoundItem(itemId, {
+          title: document.getElementById('editItemTitle').value,
+          category: document.getElementById('editItemCategory').value,
+          location: document.getElementById('editItemLocation').value,
+          locationDetail: document.getElementById('editItemLocationDetail').value,
+          date: document.getElementById('editItemDate').value,
+          timeFrame: document.getElementById('editItemTimeFrame').value,
+          publicDescription: document.getElementById('editItemPublicDesc').value,
+          privateDetails: document.getElementById('editItemPrivateDetails').value,
+          custodyPoint: document.getElementById('editItemCustodyPoint').value,
+          status: document.getElementById('editItemStatus').value,
+          finderName: document.getElementById('editItemFinderName').value,
+          finderEmail: document.getElementById('editItemFinderEmail').value,
+          finderPhone: document.getElementById('editItemFinderPhone').value,
+          imagePath: editItemPhotoBase64,
+          verificationNotes: document.getElementById('editItemNotes').value
+        });
+
+        closeModal('editItemModal');
+        showToast(`Item #${itemId} updated successfully!`, 'success');
+        renderDashboard();
+      } catch (err) {
+        showToast('Error updating item: ' + err.message, 'error');
+      }
+    }
+
+    function triggerDeleteFromEditItem() {
+      const itemId = document.getElementById('editItemId').value;
+      const title = document.getElementById('editItemTitle').value;
+      closeModal('editItemModal');
+      confirmDeleteItem(itemId, title);
+    }
+
+    // --- HOST EDIT CLAIM MODAL LOGIC ---
+    function openEditClaimModal(claimId) {
+      const claim = getClaimById(claimId);
+      if (!claim) {
+        showToast('Claim not found', 'error');
+        return;
+      }
+
+      document.getElementById('editClaimId').value = claim.id;
+      document.getElementById('editClaimModalTitle').textContent = `Edit Claim: #${claim.id}`;
+      document.getElementById('editClaimantName').value = claim.claimantName;
+      document.getElementById('editClaimantEmail').value = claim.claimantEmail;
+      document.getElementById('editClaimantPhone').value = claim.claimantPhone || '';
+      document.getElementById('editClaimItemTitle').value = claim.itemTitle;
+      document.getElementById('editClaimCategory').value = claim.category || 'other';
+      document.getElementById('editClaimLossLocation').value = claim.approxLossLocation || '';
+      document.getElementById('editClaimLossDate').value = claim.approxLossDate || '';
+      document.getElementById('editClaimSummary').value = claim.publicSummary || '';
+      document.getElementById('editClaimOwnershipProof').value = claim.ownershipProof;
+      document.getElementById('editClaimStatus').value = claim.status;
+      document.getElementById('editClaimStaffName').value = claim.verifiedBy || 'Campus Safety Desk';
+      document.getElementById('editClaimHostNotes').value = claim.hostNotes || '';
+
+      // Populate Linked Items
+      const allItems = getAllItems(true);
+      const select = document.getElementById('editClaimItemId');
+      select.innerHTML = `
+        <option value="General Inquiry">General Inquiry (Not Linked)</option>
+        ${allItems.map(i => `
+          <option value="${i.id}" ${i.id === claim.itemId ? 'selected' : ''}>
+            #${i.id}: ${i.title} (${i.location}) [${i.status}]
+          </option>
+        `).join('')}
+      `;
+
+      openModal('editClaimModal');
+    }
+
+    function handleEditClaimSubmit(e) {
+      e.preventDefault();
+      const claimId = document.getElementById('editClaimId').value;
+
+      try {
+        updateLostClaim(claimId, {
+          claimantName: document.getElementById('editClaimantName').value,
+          claimantEmail: document.getElementById('editClaimantEmail').value,
+          claimantPhone: document.getElementById('editClaimantPhone').value,
+          itemTitle: document.getElementById('editClaimItemTitle').value,
+          category: document.getElementById('editClaimCategory').value,
+          itemId: document.getElementById('editClaimItemId').value,
+          approxLossLocation: document.getElementById('editClaimLossLocation').value,
+          approxLossDate: document.getElementById('editClaimLossDate').value,
+          publicSummary: document.getElementById('editClaimSummary').value,
+          ownershipProof: document.getElementById('editClaimOwnershipProof').value,
+          status: document.getElementById('editClaimStatus').value,
+          verifiedBy: document.getElementById('editClaimStaffName').value,
+          hostNotes: document.getElementById('editClaimHostNotes').value
+        });
+
+        closeModal('editClaimModal');
+        showToast(`Claim #${claimId} updated successfully!`, 'success');
+        renderDashboard();
+      } catch (err) {
+        showToast('Error updating claim: ' + err.message, 'error');
+      }
+    }
+
+    function triggerDeleteFromEditClaim() {
+      const claimId = document.getElementById('editClaimId').value;
+      const title = document.getElementById('editClaimItemTitle').value;
+      closeModal('editClaimModal');
+      confirmDeleteClaim(claimId, title);
+    }
+
+    // --- DELETION LOGIC WITH CONFIRMATION ---
+    function confirmDeleteItem(itemId, title) {
+      pendingDeleteType = 'item';
+      pendingDeleteId = itemId;
+      document.getElementById('delConfirmType').textContent = 'Found Item Record';
+      document.getElementById('delConfirmId').textContent = '#' + itemId;
+      document.getElementById('delConfirmTitle').textContent = title;
+      openModal('deleteConfirmModal');
+    }
+
+    function confirmDeleteClaim(claimId, title) {
+      pendingDeleteType = 'claim';
+      pendingDeleteId = claimId;
+      document.getElementById('delConfirmType').textContent = 'Lost Item Claim';
+      document.getElementById('delConfirmId').textContent = '#' + claimId;
+      document.getElementById('delConfirmTitle').textContent = title;
+      openModal('deleteConfirmModal');
+    }
+
+    function executePermanentDelete() {
+      if (!pendingDeleteId) return;
+
+      try {
+        if (pendingDeleteType === 'item') {
+          deleteItem(pendingDeleteId);
+          showToast(`Item #${pendingDeleteId} deleted permanently.`, 'success');
+        } else if (pendingDeleteType === 'claim') {
+          deleteClaim(pendingDeleteId);
+          showToast(`Claim #${pendingDeleteId} deleted permanently.`, 'success');
+        }
+        closeModal('deleteConfirmModal');
+        pendingDeleteId = '';
+        renderDashboard();
+      } catch (err) {
+        showToast('Error deleting record: ' + err.message, 'error');
+      }
+    }
+
+    // --- HOST ATTACH PHOTO MODAL LOGIC ---
+    function openAttachPhotoModal(itemId, itemTitle) {
+      document.getElementById('targetAttachItemId').value = itemId;
+      document.getElementById('attachPhotoModalTitle').textContent = `Add Photo to #${itemId}`;
+      attachedPhotoBase64 = '';
+      const input = document.getElementById('attachPhotoInput');
+      if (input) input.value = '';
+      const previewWrap = document.getElementById('attachPhotoPreviewWrap');
+      if (previewWrap) previewWrap.style.display = 'none';
+      openModal('attachPhotoModal');
+    }
+
+    async function handleAttachPhotoUpload(input) {
+      if (input.files && input.files[0]) {
+        try {
+          const file = input.files[0];
+          attachedPhotoBase64 = await readImageFileAsDataUrl(file);
+          const previewWrap = document.getElementById('attachPhotoPreviewWrap');
+          const previewImg = document.getElementById('attachPhotoPreviewImg');
+          previewImg.src = attachedPhotoBase64;
+          previewWrap.style.display = 'flex';
+          showToast('Image preview ready', 'info');
+        } catch (err) {
+          showToast(err.message, 'error');
+          input.value = '';
+        }
+      }
+    }
+
+    function saveAttachedPhoto(e) {
+      e.preventDefault();
+      const itemId = document.getElementById('targetAttachItemId').value;
+      if (!attachedPhotoBase64) {
+        showToast('Please select an image file first.', 'warning');
+        return;
+      }
+
+      try {
+        updateItemPhoto(itemId, attachedPhotoBase64);
+        closeModal('attachPhotoModal');
+        showToast(`Photo saved to item #${itemId}`, 'success');
+        renderDashboard();
+      } catch (err) {
+        showToast('Error saving photo: ' + err.message, 'error');
+      }
+    }
+
+    // Clear All Records (empty state)
+    function handleClearAllRecords() {
+      if (confirm('Are you sure you want to clear all records and start completely empty? This will remove all items and claims from this browser.')) {
+        clearAllData();
+        showToast('All records cleared. Portal is completely empty.', 'info');
+        renderDashboard();
+      }
+    }
+  </script>
+</body>
+</html>

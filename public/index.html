@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Lost &amp; Found Portal</title>
+  <meta name="description" content="College lost and found portal with host-managed verification and student privacy shielding." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Demo Role Switcher Bar -->
+  <aside class="role-banner" aria-label="Demo Role Switcher">
+    <div class="container role-banner-inner">
+      <div class="role-status-text">
+        Demo Mode: <strong id="roleBadgeCurrent">Student</strong>
+      </div>
+      <div class="role-switch-btns">
+        <button id="roleBtnStudent" class="role-btn active" onclick="switchDemoRole('student')" type="button">Student</button>
+        <button id="roleBtnHost" class="role-btn" onclick="switchDemoRole('host')" type="button">Campus Host</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Site Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-title">Campus Lost &amp; Found</span>
+        <span class="brand-subtitle">Student Retrieval &amp; Host Verification</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="browse.html" class="nav-link">Browse Items</a>
+        <a href="report.html" class="nav-link">Report / Claim</a>
+        <a href="dashboard.html" class="nav-link">Host Dashboard</a>
+        <a href="login.html" class="nav-link">Login</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm nav-auth-btn">Login</a>
+        <a href="report.html" class="btn btn-primary btn-sm">Report Item</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Homepage Content -->
+  <main class="container" style="padding-top: 24px; padding-bottom: 48px;">
+    
+
+    <!-- Privacy Shield Notice -->
+    <section class="notice-box notice-privacy" aria-label="Privacy Shield Notice">
+      <h2 class="notice-title">Student Privacy &amp; Verification Notice</h2>
+      <p class="notice-desc">
+        To protect student privacy and prevent false claims, public listings display only broad descriptions. Sensitive details—such as stickers, engravings, serial numbers, and student phone numbers—are kept confidential and visible only to the Campus Host during claim review.
+      </p>
+    </section>
+
+    <!-- Welcome / Search Box -->
+    <section class="form-card" style="margin-bottom: 24px;">
+      <h2 style="font-size: 20px; margin-bottom: 6px; color: var(--text-main);">
+        Find your lost belongings or report what you found
+      </h2>
+      <p style="font-size: 13.5px; color: var(--text-muted); max-width: 680px; margin-bottom: 16px; line-height: 1.5;">
+        A simple portal run by campus staff and students. If you lost keys, a calculator, headphones, or a student card, check the listings below or file an ownership claim.
+      </p>
+
+      <!-- Search Input -->
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;">
+        <input 
+          type="text" 
+          id="homeSearchInput" 
+          class="input" 
+          placeholder="Search items by name, building, or keyword (e.g. headphones, keys, calculator)..." 
+          style="flex: 1; min-width: 260px;"
+          onkeydown="if(event.key==='Enter') executeHomeSearch()"
+        />
+        <button class="btn btn-primary" onclick="executeHomeSearch()" type="button">
+          Search
+        </button>
+      </div>
+
+      <!-- Quick Action Buttons -->
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <a href="browse.html" class="btn btn-outline btn-sm">Browse Found Items</a>
+        <a href="report.html?tab=found" class="btn btn-outline btn-sm">Report a Found Item</a>
+        <a href="report.html?tab=lost" class="btn btn-outline btn-sm">File a Lost Claim</a>
+        <a href="dashboard.html" class="btn btn-outline btn-sm">Host Dashboard</a>
+      </div>
+    </section>
+
+    <!-- How Verification Works (3 Steps) -->
+    <section style="margin-bottom: 28px;">
+      <h2 style="font-size: 17px; color: var(--text-main); margin-bottom: 12px;">How Verification Works</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;">
+        
+        <!-- Step 1 -->
+        <article style="background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 16px;">
+          <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--primary); display: block; margin-bottom: 4px;">Step 1</span>
+          <h3 style="font-size: 15px; margin-bottom: 6px;">Report a Found Item</h3>
+          <p style="font-size: 13px; color: var(--text-muted); line-height: 1.45;">
+            The finder enters a general summary for the public catalog and private details (such as stickers or room key numbers) only for the host.
+          </p>
+        </article>
+
+        <!-- Step 2 -->
+        <article style="background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 16px;">
+          <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--primary); display: block; margin-bottom: 4px;">Step 2</span>
+          <h3 style="font-size: 15px; margin-bottom: 6px;">Submit an Ownership Claim</h3>
+          <p style="font-size: 13px; color: var(--text-muted); line-height: 1.45;">
+            The student who lost the item files a claim with private details (scratches, stickers, or charms) proving that the item belongs to them.
+          </p>
+        </article>
+
+        <!-- Step 3 -->
+        <article style="background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 16px;">
+          <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--success); display: block; margin-bottom: 4px;">Step 3</span>
+          <h3 style="font-size: 15px; margin-bottom: 6px;">Host Review &amp; Handover</h3>
+          <p style="font-size: 13px; color: var(--text-muted); line-height: 1.45;">
+            The Campus Host compares the student’s proof with confidential notes. If matched, the host approves the claim and logs the handover.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Recent Found Items Grid -->
+    <section>
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+        <div>
+          <h2 style="font-size: 17px; color: var(--text-main);">Recently Found on Campus</h2>
+          <span style="font-size: 12px; color: var(--text-light);">Public listing (private identifying marks are shielded)</span>
+        </div>
+        <a href="browse.html" class="btn btn-outline btn-sm">
+          View All Items &rarr;
+        </a>
+      </div>
+
+      <!-- Items Grid -->
+      <div id="recentItemsGrid" class="cards-grid">
+        <!-- Rendered by JavaScript -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-col">
+          <h4 style="color: var(--text-main); font-size: 13px; margin-bottom: 6px;">Campus Lost &amp; Found</h4>
+          <p style="line-height: 1.5; margin-bottom: 8px;">
+            A student project for managing lost and found property on campus with host-verified claims.
+          </p>
+          <p style="font-size: 12px; color: var(--primary);">
+            Campus Desk: Central Library Room 104 • Mon-Fri 8:30 AM - 5:00 PM
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="browse.html">Browse Items</a></li>
+            <li><a href="report.html?tab=found">Report Found Item</a></li>
+            <li><a href="report.html?tab=lost">Submit Lost Claim</a></li>
+            <li><a href="dashboard.html">Host Dashboard</a></li>
+            <li><a href="login.html">Login / Sign In</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Support &amp; Verification</h4>
+          <ul>
+            <li>Central campus lost and found tracking</li>
+            <li>Confidential custody verification</li>
+            <li>Direct coordination with Safety Desks</li>
+            <li>Central Library Safety Desk (Room 104)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Campus Lost and Found Portal</span>
+        <span>Official Student &amp; Host Custody System</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    function executeHomeSearch() {
+      const input = document.getElementById('homeSearchInput');
+      const val = input ? input.value.trim() : '';
+      window.location.href = 'browse.html?q=' + encodeURIComponent(val);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderRecentItems();
+    });
+
+    function renderRecentItems() {
+      const grid = document.getElementById('recentItemsGrid');
+      if (!grid) return;
+
+      // Notice: getAllItems(false) requests PUBLIC data only (no private proof or phone numbers)
+      const items = getAllItems(false);
+
+      if (items.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column: 1 / -1; background: #ffffff; border: 1px dashed var(--border-color); border-radius: var(--radius-sm); padding: 32px 18px; text-align: center;">
+            <h3 style="font-size: 15px; margin-bottom: 6px; color: var(--text-main);">No found items logged yet</h3>
+            <p style="color: var(--text-muted); font-size: 13px; max-width: 460px; margin: 0 auto 14px;">
+              The portal is currently empty. Students can report found belongings, and campus desk staff can log custody records directly from the Host Dashboard.
+            </p>
+            <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
+              <a href="report.html?tab=found" class="btn btn-primary btn-sm">Report a Found Item</a>
+              <a href="report.html?tab=lost" class="btn btn-outline btn-sm">File a Lost Claim</a>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // Display up to 6 items
+      const recent = items.slice(0, 6);
+
+      grid.innerHTML = recent.map(item => {
+        let badgeClass = 'badge-in-custody';
+        if (item.status === 'Under Verification') badgeClass = 'badge-under-verification';
+        if (item.status === 'Returned') badgeClass = 'badge-returned';
+
+        return `
+          <article class="item-card">
+            <div class="card-img-wrap">
+              <img src="${item.imagePath}" alt="${item.title}" onerror="this.src='https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?w=600&auto=format&fit=crop&q=80'" />
+              <div class="card-status-overlay">
+                <span class="badge ${badgeClass}">${item.status}</span>
+                <span class="badge badge-category">${formatCategory(item.category)}</span>
+              </div>
+              <div class="card-date-overlay">
+                ${formatRelativeTime(item.createdAt || item.date)}
+              </div>
+            </div>
+
+            <div class="card-body">
+              <div>
+                <h3 class="card-title">${item.title}</h3>
+                <p class="card-desc">${item.publicDescription}</p>
+                <div class="card-meta">
+                  Location: <strong>${item.location}</strong>
+                </div>
+              </div>
+
+              <div class="card-footer">
+                <span class="card-id">#${item.id}</span>
+                <a href="item.html?id=${item.id}" class="btn btn-outline btn-sm">
+                  View Details &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+  </script>
+</body>
+</html>

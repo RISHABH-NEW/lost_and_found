@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In &amp; Register | Campus Lost &amp; Found</title>
+  <meta name="description" content="Sign in with Student or Campus Host credentials to manage campus lost and found items, review claims, and log handovers." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .auth-container {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .auth-masthead {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .auth-masthead h1 {
+      font-size: 22px;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .auth-masthead p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .auth-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrap .input {
+      padding-right: 42px;
+    }
+
+    .password-toggle-btn {
+      position: absolute;
+      right: 8px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 6px;
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+      transition: color 0.12s ease;
+    }
+
+    .password-toggle-btn:hover {
+      color: var(--primary);
+    }
+
+    .role-badge-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+    }
+
+    .badge-tag-student {
+      background: var(--primary-subtle);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .badge-tag-host {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid var(--border-color);
+    }
+
+
+    .input-error {
+      border-color: var(--danger) !important;
+      background-color: #fffaf0;
+    }
+
+    .field-error-msg {
+      color: var(--danger);
+      font-size: 12px;
+      margin-top: 4px;
+      display: none;
+      font-weight: 500;
+    }
+
+    .auth-alert {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      margin-bottom: 16px;
+      display: none;
+      line-height: 1.45;
+    }
+
+    .auth-alert-error {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+    }
+
+    .auth-alert-success {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+    }
+
+    .spinner-sm {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      border-radius: 50%;
+      border-top-color: #ffffff;
+      animation: spin 0.6s linear infinite;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 600px) {
+      .auth-card {
+        padding: 18px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+
+  <!-- Site Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-title">Campus Lost &amp; Found</span>
+        <span class="brand-subtitle">Student Retrieval &amp; Host Verification</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="browse.html" class="nav-link">Browse Items</a>
+        <a href="report.html" class="nav-link">Report / Claim</a>
+        <a href="dashboard.html" class="nav-link">Host Dashboard</a>
+        <a href="login.html" class="nav-link active">Login</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-outline btn-sm">&larr; Back to Home</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="container" style="padding-top: 32px; padding-bottom: 56px;">
+    
+    <div class="auth-container">
+      
+      <!-- Masthead -->
+      <div class="auth-masthead">
+        <h1>Sign In &amp; Register</h1>
+        <p>Access your campus lost &amp; found reports or sign in to the verified custody desk.</p>
+      </div>
+
+      <!-- Main Login Card -->
+      <section class="auth-card" aria-label="Authentication Form Card">
+        
+        <!-- Role Tabs: Student Login vs Host Login -->
+        <div class="tabs-nav" role="tablist" style="margin-bottom: 18px;">
+          <button id="tabStudentBtn" class="tab-btn active" onclick="switchAuthTab('student')" type="button" role="tab" aria-selected="true" aria-controls="studentAuthPanel">
+            Student Login
+          </button>
+          <button id="tabHostBtn" class="tab-btn" onclick="switchAuthTab('host')" type="button" role="tab" aria-selected="false" aria-controls="hostAuthPanel">
+            Host Login
+          </button>
+        </div>
+
+        <!-- Global Error/Success Alert Box -->
+        <div id="authAlertBanner" class="auth-alert" role="alert"></div>
+
+        <!-- ==================== STUDENT LOGIN PANEL ==================== -->
+        <div id="studentAuthPanel" role="tabpanel" aria-labelledby="tabStudentBtn">
+          
+          <div class="role-badge-tag badge-tag-student">
+            <span>Student &amp; Campus Member Access</span>
+          </div>
+
+          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.45;">
+            Sign in with your campus email to browse listings, submit found property, and track your ownership claims.
+          </p>
+
+          <form id="studentLoginForm" onsubmit="handleStudentAuth(event)" novalidate>
+            
+            <!-- Student Email / ID Field -->
+            <div class="form-group">
+              <label for="studentEmail">Student Email / Campus ID *</label>
+              <input
+                type="email"
+                id="studentEmail"
+                name="studentEmail"
+                class="input"
+                placeholder="name@university.edu"
+                autocomplete="username"
+                required
+              />
+              <div id="studentEmailError" class="field-error-msg">Please enter a valid campus email address.</div>
+              <div class="form-help">Enter your registered campus institutional email address.</div>
+            </div>
+
+            <!-- Student Password Field -->
+            <div class="form-group">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
+                <label for="studentPassword" style="margin-bottom: 0;">Password *</label>
+                <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('studentPassword', this)">Show</button>
+              </div>
+              <div class="password-wrap">
+                <input
+                  type="password"
+                  id="studentPassword"
+                  name="studentPassword"
+                  class="input"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  minlength="6"
+                  required
+                />
+              </div>
+              <div id="studentPasswordError" class="field-error-msg">Password is required (minimum 6 characters).</div>
+            </div>
+
+            <!-- Remember Me -->
+            <div class="form-group" style="margin-bottom: 18px;">
+              <label style="display: flex; align-items: center; gap: 8px; font-weight: 400; font-size: 13px; color: var(--text-muted); cursor: pointer;">
+                <input type="checkbox" id="studentRememberMe" style="accent-color: var(--primary);" />
+                Remember this campus browser session
+              </label>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" id="studentSubmitBtn" class="btn btn-primary" style="width: 100%; font-size: 14px; padding: 9px 16px;">
+              Sign In as Student
+            </button>
+          </form>
+
+        </div>
+
+        <!-- ==================== HOST LOGIN PANEL ==================== -->
+        <div id="hostAuthPanel" role="tabpanel" aria-labelledby="tabHostBtn" style="display: none;">
+          
+          <div class="role-badge-tag badge-tag-host">
+            <span>Campus Host &amp; Desk Admin Access</span>
+          </div>
+
+          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px; line-height: 1.45;">
+            Authorized access for campus safety personnel and circulation desk hosts to evaluate proof notes and log physical handovers.
+          </p>
+
+          <form id="hostLoginForm" onsubmit="handleHostAuth(event)" novalidate>
+            
+            <!-- Host / Staff Email Field -->
+            <div class="form-group">
+              <label for="hostEmail">Campus Host / Desk Staff Email *</label>
+              <input
+                type="email"
+                id="hostEmail"
+                name="hostEmail"
+                class="input"
+                placeholder="staff@university.edu"
+                autocomplete="username"
+                required
+              />
+              <div id="hostEmailError" class="field-error-msg">Please enter a valid host desk email address.</div>
+              <div class="form-help">Designated campus security, safety desk, or library host credentials.</div>
+            </div>
+
+            <!-- Host Security Passcode / Password Field -->
+            <div class="form-group">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
+                <label for="hostPassword" style="margin-bottom: 0;">Host Desk Passcode / Password *</label>
+                <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('hostPassword', this)">Show</button>
+              </div>
+              <div class="password-wrap">
+                <input
+                  type="password"
+                  id="hostPassword"
+                  name="hostPassword"
+                  class="input"
+                  placeholder="Enter host password"
+                  autocomplete="current-password"
+                  minlength="6"
+                  required
+                />
+              </div>
+              <div id="hostPasswordError" class="field-error-msg">Host password is required (minimum 6 characters).</div>
+            </div>
+
+            <!-- Desk Verification Note Notice -->
+            <div class="notice-box notice-privacy" style="margin-bottom: 16px; padding: 10px 12px; font-size: 12px;">
+              <strong>Host Security Rule:</strong> Host logins are monitored under institutional custody audit policies. Do not share host desk credentials.
+            </div>
+
+            <!-- Host Submit Button -->
+            <button type="submit" id="hostSubmitBtn" class="btn btn-secondary" style="width: 100%; font-size: 14px; padding: 9px 16px;">
+              Sign In to Host Desk
+            </button>
+          </form>
+
+        </div>
+
+        <!-- ==================== REGISTRATION TOGGLE ==================== -->
+        <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border-subtle); text-align: center; font-size: 13px; color: var(--text-muted);">
+          <span>Don't have a student account yet? </span>
+          <a href="#registerSection" id="registerToggleBtn" onclick="toggleRegisterSection(event)" style="font-weight: 600; color: var(--primary);">
+            Register New Account
+          </a>
+        </div>
+
+        <!-- Inline Account Creation Panel (Hidden Initially) -->
+        <div id="registerPanel" style="display: none; margin-top: 18px; padding-top: 18px; border-top: 1px dashed var(--border-color);">
+          <div style="margin-bottom: 12px;">
+            <h3 style="font-size: 14.5px; color: var(--text-main); margin-bottom: 3px;">Create Student Account</h3>
+            <p style="font-size: 12px; color: var(--text-muted);">Register your university details to join the campus retrieval network.</p>
+          </div>
+
+          <form id="registerForm" onsubmit="handleRegistration(event)" novalidate>
+            <div class="form-group">
+              <label for="regName">Full Legal Name *</label>
+              <input type="text" id="regName" class="input" placeholder="Your Full Name" required />
+              <div id="regNameError" class="field-error-msg">Full name is required.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="regEmail">Institutional Campus Email *</label>
+              <input type="email" id="regEmail" class="input" placeholder="name@university.edu" required />
+              <div id="regEmailError" class="field-error-msg">A valid university email is required.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="regDepartment">Campus Department / Residence Hall</label>
+              <input type="text" id="regDepartment" class="input" placeholder="e.g. Department or Hall" />
+            </div>
+
+            <div class="form-group">
+              <label for="regPhone">Contact Phone (Host Confidential)</label>
+              <input type="tel" id="regPhone" class="input" placeholder="e.g. (555) 000-0000" />
+              <div class="form-help">Only revealed to Host for verified handover coordination.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="regPassword">Create Password (min 6 chars) *</label>
+              <input type="password" id="regPassword" class="input" placeholder="Create a secure password" minlength="6" required />
+              <div id="regPasswordError" class="field-error-msg">Password must be at least 6 characters long.</div>
+            </div>
+
+            <button type="submit" id="regSubmitBtn" class="btn btn-outline" style="width: 100%; font-size: 13.5px;">
+              Create Student Account
+            </button>
+          </form>
+        </div>
+
+      </section>
+
+      <!-- Security & Privacy Footer Note -->
+      <div style="text-align: center; margin-top: 20px; font-size: 12px; color: var(--text-light); line-height: 1.5;">
+        <span>🔒 Secure SSL &amp; HttpOnly Cookie Authentication • Role-Protected Campus Custody</span>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-col">
+          <h4 style="color: var(--text-main); font-size: 13px; margin-bottom: 6px;">Campus Lost &amp; Found</h4>
+          <p style="line-height: 1.5; margin-bottom: 8px;">
+            Institutional campus custody and privacy-protected property retrieval.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="browse.html">Browse Items</a></li>
+            <li><a href="report.html">Report / Claim</a></li>
+            <li><a href="dashboard.html">Host Dashboard</a></li>
+            <li><a href="profile.html">My Profile</a></li>
+            <li><a href="login.html">Login</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Support &amp; Custody</h4>
+          <ul>
+            <li>Campus Security &amp; Safety Desk</li>
+            <li>Mon - Fri: 8:00 AM - 6:00 PM</li>
+            <li>Physical handovers by authorized hosts</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Campus Lost and Found Portal</span>
+        <span>Connected to Live Verification Backend</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container"></div>
+
+  <!-- Client Scripts -->
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    let currentAuthTab = 'student';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const roleParam = urlParams.get('role');
+      const hash = window.location.hash;
+
+      if (roleParam === 'host' || hash === '#host') {
+        switchAuthTab('host');
+      } else {
+        switchAuthTab('student');
+      }
+    });
+
+    /**
+     * Switch between Student Login and Host Login tabs
+     */
+    function switchAuthTab(tab) {
+      currentAuthTab = tab;
+      const tabStudentBtn = document.getElementById('tabStudentBtn');
+      const tabHostBtn = document.getElementById('tabHostBtn');
+      const studentPanel = document.getElementById('studentAuthPanel');
+      const hostPanel = document.getElementById('hostAuthPanel');
+      
+      clearAlert();
+      clearFieldErrors();
+
+      if (tab === 'host') {
+        tabHostBtn.classList.add('active');
+        tabHostBtn.setAttribute('aria-selected', 'true');
+        tabStudentBtn.classList.remove('active');
+        tabStudentBtn.setAttribute('aria-selected', 'false');
+
+        studentPanel.style.display = 'none';
+        hostPanel.style.display = 'block';
+
+        const hostEmailInput = document.getElementById('hostEmail');
+        if (hostEmailInput) hostEmailInput.focus();
+      } else {
+        tabStudentBtn.classList.add('active');
+        tabStudentBtn.setAttribute('aria-selected', 'true');
+        tabHostBtn.classList.remove('active');
+        tabHostBtn.setAttribute('aria-selected', 'false');
+
+        studentPanel.style.display = 'block';
+        hostPanel.style.display = 'none';
+
+        const studentEmailInput = document.getElementById('studentEmail');
+        if (studentEmailInput) studentEmailInput.focus();
+      }
+    }
+
+    /**
+     * Show / Hide Password Helper
+     */
+    function togglePasswordVisibility(fieldId, btn) {
+      const field = document.getElementById(fieldId);
+      if (!field) return;
+      if (field.type === 'password') {
+        field.type = 'text';
+        btn.textContent = 'Hide';
+      } else {
+        field.type = 'password';
+        btn.textContent = 'Show';
+      }
+    }
+
+    /**
+     * Toggle Registration Accordion Panel
+     */
+    function toggleRegisterSection(e) {
+      if (e) e.preventDefault();
+      const regPanel = document.getElementById('registerPanel');
+      const toggleBtn = document.getElementById('registerToggleBtn');
+      if (regPanel.style.display === 'none' || !regPanel.style.display) {
+        regPanel.style.display = 'block';
+        toggleBtn.textContent = 'Cancel Registration';
+        document.getElementById('regName').focus();
+      } else {
+        regPanel.style.display = 'none';
+        toggleBtn.textContent = 'Register New Account';
+      }
+    }
+
+    /**
+     * Clear All Form Errors
+     */
+    function clearFieldErrors() {
+      const errorEls = document.querySelectorAll('.field-error-msg');
+      errorEls.forEach(el => el.style.display = 'none');
+
+      const inputs = document.querySelectorAll('.input');
+      inputs.forEach(input => input.classList.remove('input-error'));
+    }
+
+    /**
+     * Clear Global Alert Banner
+     */
+    function clearAlert() {
+      const banner = document.getElementById('authAlertBanner');
+      banner.style.display = 'none';
+      banner.className = 'auth-alert';
+      banner.textContent = '';
+    }
+
+    /**
+     * Show Global Alert Banner
+     */
+    function showAlert(message, type = 'error') {
+      const banner = document.getElementById('authAlertBanner');
+      banner.className = `auth-alert auth-alert-${type}`;
+      banner.textContent = message;
+      banner.style.display = 'block';
+      banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    /**
+     * Handle Student Login Form Submission
+     */
+    async function handleStudentAuth(e) {
+      e.preventDefault();
+      clearAlert();
+      clearFieldErrors();
+
+      const emailInput = document.getElementById('studentEmail');
+      const passwordInput = document.getElementById('studentPassword');
+      const submitBtn = document.getElementById('studentSubmitBtn');
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      let hasError = false;
+
+      // Validate email format
+      const emailRegex = /^\S+@\S+\.\S+$/;
+      if (!email) {
+        document.getElementById('studentEmailError').textContent = 'Student email address is required.';
+        document.getElementById('studentEmailError').style.display = 'block';
+        emailInput.classList.add('input-error');
+        hasError = true;
+      } else if (!emailRegex.test(email)) {
+        document.getElementById('studentEmailError').textContent = 'Please enter a valid email address (e.g., student@campus.edu).';
+        document.getElementById('studentEmailError').style.display = 'block';
+        emailInput.classList.add('input-error');
+        hasError = true;
+      }
+
+      // Validate password length
+      if (!password) {
+        document.getElementById('studentPasswordError').textContent = 'Student password is required.';
+        document.getElementById('studentPasswordError').style.display = 'block';
+        passwordInput.classList.add('input-error');
+        hasError = true;
+      } else if (password.length < 6) {
+        document.getElementById('studentPasswordError').textContent = 'Password must be at least 6 characters.';
+        document.getElementById('studentPasswordError').style.display = 'block';
+        passwordInput.classList.add('input-error');
+        hasError = true;
+      }
+
+      if (hasError) return;
+
+      // Set Loading State
+      submitBtn.disabled = true;
+      const originalBtnText = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<span class="spinner-sm"></span> Verifying student credentials...';
+
+      try {
+        const response = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            email,
+            password,
+            role: 'student'
+          })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error(data.message || 'Authentication failed. Please check your credentials.');
+        }
+
+        // Authentication Succeeded
+        submitBtn.innerHTML = 'Signed In! Redirecting...';
+        showAlert(`Welcome back, ${data.user.name}! Redirecting to portal...`, 'success');
+        showToast(`Signed in successfully as ${data.user.name}`, 'success');
+
+        // Store user state
+        setStoredUser(data.user);
+        if (data.token) {
+          localStorage.setItem('clf_token', data.token);
+        }
+        setActiveRole('student');
+
+        // Role-based redirect to Student view (index.html)
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 350);
+
+      } catch (err) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnText;
+        showAlert(err.message, 'error');
+        showToast(err.message, 'error');
+      }
+    }
+
+    /**
+     * Handle Host Login Form Submission
+     */
+    async function handleHostAuth(e) {
+      e.preventDefault();
+      clearAlert();
+      clearFieldErrors();
+
+      const emailInput = document.getElementById('hostEmail');
+      const passwordInput = document.getElementById('hostPassword');
+      const submitBtn = document.getElementById('hostSubmitBtn');
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      let hasError = false;
+
+      // Validate email format
+      const emailRegex = /^\S+@\S+\.\S+$/;
+      if (!email) {
+        document.getElementById('hostEmailError').textContent = 'Host desk email address is required.';
+        document.getElementById('hostEmailError').style.display = 'block';
+        emailInput.classList.add('input-error');
+        hasError = true;
+      } else if (!emailRegex.test(email)) {
+        document.getElementById('hostEmailError').textContent = 'Please enter a valid host email address.';
+        document.getElementById('hostEmailError').style.display = 'block';
+        emailInput.classList.add('input-error');
+        hasError = true;
+      }
+
+      // Validate password
+      if (!password) {
+        document.getElementById('hostPasswordError').textContent = 'Host desk password is required.';
+        document.getElementById('hostPasswordError').style.display = 'block';
+        passwordInput.classList.add('input-error');
+        hasError = true;
+      } else if (password.length < 6) {
+        document.getElementById('hostPasswordError').textContent = 'Password must be at least 6 characters.';
+        document.getElementById('hostPasswordError').style.display = 'block';
+        passwordInput.classList.add('input-error');
+        hasError = true;
+      }
+
+      if (hasError) return;
+
+      // Set Loading State
+      submitBtn.disabled = true;
+      const originalBtnText = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<span class="spinner-sm"></span> Verifying host authorization...';
+
+      try {
+        const response = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            email,
+            password,
+            role: 'host'
+          })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error(data.message || 'Host authentication failed. Please verify desk credentials.');
+        }
+
+        // Authentication Succeeded
+        submitBtn.innerHTML = 'Authorized! Entering Desk...';
+        showAlert(`Host identity verified: ${data.user.name}. Opening Host Dashboard...`, 'success');
+        showToast(`Entering as Campus Host: ${data.user.name}`, 'success');
+
+        // Store host user state
+        setStoredUser(data.user);
+        if (data.token) {
+          localStorage.setItem('clf_token', data.token);
+        }
+        setActiveRole('host');
+
+        // Role-based redirect to Host Dashboard (dashboard.html)
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 350);
+
+      } catch (err) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnText;
+        showAlert(err.message, 'error');
+        showToast(err.message, 'error');
+      }
+    }
+
+    /**
+     * Handle Registration Form Submission
+     */
+    async function handleRegistration(e) {
+      e.preventDefault();
+      clearAlert();
+      clearFieldErrors();
+
+      const nameInput = document.getElementById('regName');
+      const emailInput = document.getElementById('regEmail');
+      const deptInput = document.getElementById('regDepartment');
+      const phoneInput = document.getElementById('regPhone');
+      const pwdInput = document.getElementById('regPassword');
+      const submitBtn = document.getElementById('regSubmitBtn');
+
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const department = deptInput.value.trim();
+      const phone = phoneInput.value.trim();
+      const password = pwdInput.value;
+
+      let hasError = false;
+
+      if (!name) {
+        document.getElementById('regNameError').style.display = 'block';
+        nameInput.classList.add('input-error');
+        hasError = true;
+      }
+
+      const emailRegex = /^\S+@\S+\.\S+$/;
+      if (!email || !emailRegex.test(email)) {
+        document.getElementById('regEmailError').style.display = 'block';
+        emailInput.classList.add('input-error');
+        hasError = true;
+      }
+
+      if (!password || password.length < 6) {
+        document.getElementById('regPasswordError').style.display = 'block';
+        pwdInput.classList.add('input-error');
+        hasError = true;
+      }
+
+      if (hasError) return;
+
+      submitBtn.disabled = true;
+      const originalText = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<span class="spinner-sm"></span> Creating account...';
+
+      try {
+        const response = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name,
+            email,
+            password,
+            department: department || 'Campus Member',
+            phone: phone || '',
+            role: 'Student'
+          })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error(data.message || 'Registration failed.');
+        }
+
+        showAlert('Account created successfully! You are now signed in.', 'success');
+        showToast('Registration complete! Redirecting...', 'success');
+
+        setStoredUser(data.user);
+        if (data.token) {
+          localStorage.setItem('clf_token', data.token);
+        }
+        setActiveRole('student');
+
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 400);
+
+      } catch (err) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+        showAlert(err.message, 'error');
+        showToast(err.message, 'error');
+      }
+    }
+  </script>
+</body>
+</html>

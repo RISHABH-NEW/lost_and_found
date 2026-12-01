@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Profile | Campus Lost &amp; Found</title>
+  <meta name="description" content="Manage your campus profile and contact preferences for lost and found reports." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Demo Role Switcher Bar -->
+  <aside class="role-banner" aria-label="Demo Role Switcher">
+    <div class="container role-banner-inner">
+      <div class="role-status-text">
+        Demo Mode: <strong id="roleBadgeCurrent">Student</strong>
+      </div>
+      <div class="role-switch-btns">
+        <button id="roleBtnStudent" class="role-btn active" onclick="switchDemoRole('student')" type="button">Student</button>
+        <button id="roleBtnHost" class="role-btn" onclick="switchDemoRole('host')" type="button">Campus Host</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Site Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-title">Campus Lost &amp; Found</span>
+        <span class="brand-subtitle">Student Retrieval &amp; Host Verification</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="browse.html" class="nav-link">Browse Items</a>
+        <a href="report.html" class="nav-link">Report / Claim</a>
+        <a href="dashboard.html" class="nav-link">Host Dashboard</a>
+        <a href="login.html" class="nav-link">Login</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm nav-auth-btn">Login</a>
+        <a href="index.html" class="btn btn-outline btn-sm">Home</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="container" style="padding-top: 24px; padding-bottom: 48px;">
+    
+    <div style="max-width: 520px; margin: 0 auto;">
+      <section class="form-card">
+        <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle);">
+          <div id="profileAvatar" style="width: 44px; height: 44px; border-radius: var(--radius-sm); background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700;">
+            ST
+          </div>
+          <div>
+            <h1 id="profileDisplayName" style="font-size: 17px; color: var(--text-main); margin-bottom: 2px;">Campus User Profile</h1>
+            <span class="badge badge-category" id="userRoleBadge">Student</span>
+          </div>
+        </div>
+
+        <form onsubmit="handleProfileSave(event)">
+          <div class="form-group">
+            <label for="profName">Full Name</label>
+            <input type="text" id="profName" class="input" placeholder="e.g. Your Name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="profEmail">Campus Email</label>
+            <input type="email" id="profEmail" class="input" placeholder="e.g. student@campus.edu" required />
+          </div>
+
+          <div class="form-group">
+            <label for="profPhone">Phone Number (Host Confidential)</label>
+            <input type="tel" id="profPhone" class="input" placeholder="e.g. (555) 000-0000" />
+            <div class="form-help">Only visible to the Host for verified pickup coordination.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="profDepartment">Campus Residence / Hall</label>
+            <input type="text" id="profDepartment" class="input" placeholder="e.g. Residence Hall or Dept" />
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px;">
+            <button type="submit" class="btn btn-primary btn-sm">Save Preferences</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-col">
+          <h4 style="color: var(--text-main); font-size: 13px; margin-bottom: 6px;">Campus Lost &amp; Found</h4>
+          <p style="line-height: 1.5; margin-bottom: 8px;">
+            Host-managed custody desk at Central Library Room 104.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="browse.html">Browse Items</a></li>
+            <li><a href="dashboard.html">Host Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Storage Note</h4>
+          <ul>
+            <li>Data stored in browser <code>localStorage</code></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Campus Lost and Found Portal • College Project Demo</span>
+        <span>Saved in browser localStorage</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = getStoredUser();
+      if (user) {
+        document.getElementById('profName').value = user.name || '';
+        document.getElementById('profEmail').value = user.email || '';
+        document.getElementById('profPhone').value = user.phone || '';
+        document.getElementById('profileDisplayName').textContent = user.name || 'Campus User';
+        if (user.name) {
+          const initials = user.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+          document.getElementById('profileAvatar').textContent = initials || 'CU';
+        }
+        document.getElementById('userRoleBadge').textContent = user.role || (getActiveRole() === 'host' ? 'Campus Host' : 'Student');
+      }
+    });
+
+    function handleProfileSave(e) {
+      e.preventDefault();
+      const name = document.getElementById('profName').value;
+      const email = document.getElementById('profEmail').value;
+      const phone = document.getElementById('profPhone').value;
+
+      setStoredUser({
+        name,
+        email,
+        phone,
+        role: getActiveRole() === 'host' ? 'Host Admin' : 'Student'
+      });
+
+      document.getElementById('profileDisplayName').textContent = name || 'Campus User';
+      if (name) {
+        const initials = name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+        document.getElementById('profileAvatar').textContent = initials;
+      }
+
+      showToast('Profile contact preferences saved', 'success');
+    }
+  </script>
+</body>
+</html>

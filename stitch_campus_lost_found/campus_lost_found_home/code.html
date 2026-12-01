@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-tint":"#9f3b5c","on-primary-fixed-variant":"#802345","on-surface-variant":"#554246","on-tertiary-container":"#493f1a","on-primary-container":"#ffdfe5","primary":"#8b2c4d","surface-container":"#fbebda","tertiary":"#6a5e36","surface-container-high":"#f5e6d5","surface":"#fff8f4","surface-container-lowest":"#ffffff","secondary":"#845330","on-secondary-fixed-variant":"#683c1b","secondary-container":"#fdbb90","outline":"#877276","on-tertiary-fixed-variant":"#514621","primary-container":"#aa4465","surface-variant":"#efe0cf","inverse-surface":"#382f24","outline-variant":"#dac0c5","inverse-on-surface":"#feeedd","secondary-fixed-dim":"#fab88d","tertiary-fixed":"#f3e2af","on-tertiary":"#ffffff","tertiary-container":"#baab7c","surface-dim":"#e7d8c7","surface-container-highest":"#efe0cf","inverse-primary":"#ffb1c4","background":"#fff8f4","on-background":"#221a10","tertiary-fixed-dim":"#d6c695","primary-fixed-dim":"#ffb1c4","on-secondary-container":"#784927","on-error-container":"#93000a","on-error":"#ffffff","secondary-fixed":"#ffdcc6","surface-container-low":"#fff1e4","primary-fixed":"#ffd9e1","on-secondary":"#ffffff","on-secondary-fixed":"#311300","surface-bright":"#fff8f4","on-primary-fixed":"#3f001a","on-primary":"#ffffff","on-tertiary-fixed":"#231b00","error":"#ba1a1a","on-surface":"#221a10","error-container":"#ffdad6"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-sm":"0.75rem","space-lg":"2rem","margin-mobile":"1.25rem",gutter:"1.5rem","space-xl":"3rem","space-md":"1.25rem","gutter-mobile":"1rem",margin:"2.5rem","space-xs":"0.375rem"},fontFamily:{"headline-sm":["Newsreader"],"label-md":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"headline-lg-mobile":["Newsreader"],"headline-md":["Newsreader"],"label-sm":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"],"headline-xl":["Newsreader"],"headline-xl-mobile":["Newsreader"],"body-md":["Plus Jakarta Sans"],"headline-lg":["Newsreader"]},fontSize:{"headline-sm":["22px",{lineHeight:"30px",fontWeight:"500"}],"label-md":["13px",{lineHeight:"18px",fontWeight:"600"}],"body-lg":["18px",{lineHeight:"28px",fontWeight:"400"}],"body-sm":["14px",{lineHeight:"20px",fontWeight:"400"}],"headline-lg-mobile":["26px",{lineHeight:"34px",fontWeight:"600"}],"headline-md":["28px",{lineHeight:"36px",fontWeight:"500"}],"label-sm":["11px",{lineHeight:"16px",fontWeight:"700"}],"label-lg":["15px",{lineHeight:"20px",fontWeight:"600"}],"headline-xl":["48px",{lineHeight:"56px",fontWeight:"600"}],"headline-xl-mobile":["32px",{lineHeight:"40px",fontWeight:"600"}],"body-md":["16px",{lineHeight:"24px",fontWeight:"400"}],"headline-lg":["36px",{lineHeight:"44px",fontWeight:"600"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased min-h-screen flex flex-col justify-between"><header class="fixed top-0 left-0 right-0 z-50 bg-[#EDF0DA]/90 backdrop-blur-md border-b border-[#A89B8C]/20 shadow-[0_1px_8px_rgba(143,92,56,0.06)]"><div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-4"><div class="flex items-center gap-6"><a class="flex items-center gap-3 group" data-path="browse-catalog" href="#"><img alt="Campus Lost &amp; Found Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1Va6iHVJP68tRXPAHsNwwiph5gXRPhDvIizhFQV1H57vcdaigasXkVXInq_dYgRvmj5uWvBRs36LYBECEUDSmhyneGTl6Ly-BywI2_HyuqVaKFFz0HEnv3XhIb7avj7XKvoJaAcyeDevNKlLcqFng3HyN0IC12xJdhcnE_LvwYU5vDwl9wK9tOHrE88wkKpCBWLbs1lVKMfNk1ixMTsXpJ4ewSRnBoDCxY6El0RYPCHblQgX4ndM3xpAH_0"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface leading-none group-hover:text-primary transition-colors">Campus Lost &amp; Found</span><span class="font-label-sm text-label-sm text-secondary tracking-wider uppercase mt-0.5">University Commons</span></div></a><div class="hidden lg:flex items-center relative pl-4"><span class="material-symbols-outlined absolute left-7 text-secondary/60 text-lg pointer-events-none">search</span><input class="bg-surface/80 text-on-surface placeholder:text-secondary/50 font-body-sm text-body-sm pl-9 pr-3 py-1.5 rounded-full border border-outline-variant/40 focus:outline-none focus:border-primary/60 focus:bg-surface w-60 xl:w-72 transition-all shadow-inner" placeholder="Search catalog (keys, IDs, tech...)" type="text"/></div></div><div class="flex items-center gap-5"><nav class="hidden md:flex items-center gap-7" data-active-classes="text-primary font-semibold border-b-2 border-primary pb-1"><a aria-current="page" class="transition-colors text-primary font-semibold border-b-2 border-primary pb-1" data-path="browse-catalog" href="#">Browse Catalog</a><a class="font-label-lg text-label-lg text-[#8F5C38] hover:text-[#AA4465] transition-colors" data-path="my-dashboard" href="#">My Dashboard</a></nav><a class="inline-flex items-center gap-2 bg-[#AA4465] hover:bg-[#913653] text-[#EDF0DA] hover:text-[#ffffff] font-label-lg text-label-lg px-4 py-2 rounded-xl shadow-[0_2px_8px_-2px_rgba(143,92,56,0.12)] transition-all transform hover:-translate-y-0.5" data-path="report-an-item" href="#"><span class="material-symbols-outlined text-base">add_circle</span>Report Item</a><div class="flex items-center gap-3 pl-2 border-l border-outline-variant/30"><div class="flex items-center gap-2.5"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-[#8F5C38]/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApFG1rLj3nm9laU8wHAzFgm7QsHCe4cs8U-icn6tQpYJ2xxTsYF-HkMIUxKx9yHghc2O-yV-RtfxZODjYHnRV9-H16GMe3GmIA-3Lft8YfGjxl24AA_8S55ikq4pUGSEtsB7W-uazsuBamAlfzTxEpjTKF1D4Lsb4vVWrjJ5Ou2fWdhfna2zvr5lrddKGPGdMg3Edbn7uVHm05Q_3n6It81b1Pf6fx-24ge5MDcKrJ8flemDlDhbcBtw"/><div class="hidden xl:flex flex-col text-left"><span class="font-label-md text-label-md text-on-surface leading-tight">Emma Davies</span><span class="font-label-sm text-label-sm text-secondary">Undergraduate</span></div></div><a class="text-secondary hover:text-primary p-1.5 rounded-lg hover:bg-surface-container-high transition-colors" data-path="login" href="#" title="Sign In / Out"><span class="material-symbols-outlined text-xl">logout</span></a></div></div></div></header><main class="w-full pt-20 bg-surface flex-1 max-w-7xl mx-auto px-6 lg:px-12 pb-16"><div class="flex flex-col w-full">
+<!-- Interactive Status Bar & Notification Toast -->
+<div class="w-full flex items-center justify-between py-2 px-4 rounded-xl bg-surface-container-high/60 backdrop-blur-sm mb-8 shadow-sm">
+<div class="flex items-center gap-3">
+<span class="inline-flex items-center justify-center w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-secondary tracking-wide uppercase">Live Campus Dispatch: 14 items reunited in the last 24 hours</span>
+</div>
+<div class="hidden sm:flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-secondary">verified_user</span>
+<span class="font-label-sm text-label-sm text-secondary">Official Safe Custody Protocol Active</span>
+</div>
+</div>
+<!-- Hero Section -->
+<section class="relative w-full flex flex-col gap-8 pb-12">
+<!-- Asymmetric Header Block -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+<div class="lg:col-span-8 flex flex-col gap-4">
+<div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-secondary-container/40 text-secondary">
+<span class="material-symbols-outlined text-base">nest_eco_leaf</span>
+<span class="font-label-md text-label-md font-semibold tracking-wide">University Recovery Network</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-secondary tracking-tight">
+          Lost it on campus? <br/>
+<span class="text-primary italic font-serif">Let's get it back together.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
+          The official safe, student-led recovery network for dorms, lecture halls, research labs, and quad lawns. Verified students, real-time sync, and protected custody lockers.
+        </p>
+</div>
+<!-- Quick Metrics Counter Pillar -->
+<div class="lg:col-span-4 flex flex-col gap-3 p-5 rounded-2xl bg-surface-container shadow-sm">
+<div class="flex items-center justify-between pb-3">
+<div>
+<span class="font-label-sm text-label-sm uppercase text-secondary tracking-wider block">Recovery Rate</span>
+<span class="font-headline-md text-headline-md text-primary">89.4%</span>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm uppercase text-secondary tracking-wider block">Average Pickup</span>
+<span class="font-headline-md text-headline-md text-secondary">3.5 hrs</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-700" style="width: 89.4%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant text-right">Updated today from Student Commons Hub</span>
+</div>
+</div>
+<!-- Quick Actions & Unified Search Bar -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+<!-- Search Input -->
+<div class="md:col-span-7 relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-secondary text-xl pointer-events-none">search</span>
+<input class="w-full pl-12 pr-28 py-3.5 rounded-2xl bg-surface-container-lowest text-on-surface font-body-md text-body-md shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/40 placeholder:text-secondary/50 transition-all" id="heroSearchInput" placeholder="Search keys, student IDs, airpods, coats, calculators..." type="text"/>
+<button class="absolute right-2.5 px-4 py-1.5 rounded-xl bg-surface-container-high text-secondary hover:text-primary font-label-md text-label-md transition-colors flex items-center gap-1">
+<span>Filter</span>
+<span class="material-symbols-outlined text-sm">tune</span>
+</button>
+</div>
+<!-- Action Buttons -->
+<div class="md:col-span-5 flex items-center gap-3">
+<a class="flex-1 inline-flex items-center justify-center gap-2 bg-primary hover:bg-on-primary-fixed-variant text-surface font-label-lg text-label-lg px-4 py-3.5 rounded-2xl shadow-sm transition-all transform hover:-translate-y-0.5" data-path="report-an-item" href="#">
+<span class="material-symbols-outlined text-lg">add_circle</span>
+<span>Report Lost Item</span>
+</a>
+<a class="flex-1 inline-flex items-center justify-center gap-2 bg-surface-container-high hover:bg-surface-container text-secondary font-label-lg text-label-lg px-4 py-3.5 rounded-2xl shadow-sm transition-all" data-path="report-an-item" href="#">
+<span class="material-symbols-outlined text-lg">inventory_2</span>
+<span>Report Found</span>
+</a>
+</div>
+</div>
+<!-- 3D Scroll-Driven Interactive Campus Canvas Container -->
+<div class="relative w-full rounded-3xl overflow-hidden bg-surface-container/60 shadow-md">
+<!-- Top Canvas Controls Bar -->
+<div class="absolute top-4 left-4 right-4 z-20 flex items-center justify-between pointer-events-none">
+<div class="pointer-events-auto flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md shadow-sm">
+<span class="inline-block w-2 h-2 rounded-full bg-primary animate-ping"></span>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Spatial Campus Radar</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm font-normal">| Quad &amp; Halls</span>
+</div>
+<!-- Reduced Motion Toggle Badge -->
+<button aria-label="Toggle 3D View Motion State" class="pointer-events-auto inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md hover:bg-surface-container-lowest text-secondary font-label-sm text-label-sm shadow-sm transition-all cursor-pointer" id="motionToggleBtn">
+<span class="material-symbols-outlined text-sm text-primary">view_in_ar</span>
+<span id="motionToggleLabel">3D View: Interactive</span>
+<span class="text-xs px-1.5 py-0.5 rounded-md bg-secondary-container/40 text-secondary">Switch</span>
+</button>
+</div>
+<!-- Embedded 3D Scene Viewport -->
+<div class="w-full relative transition-opacity duration-300" id="threejsWrapper">
+<!-- STITCH_THREEJS_START:ANIMATION_9 class="w-full h-[520px] rounded-3xl overflow-hidden shadow-sm bg-surface-container/40" -->
+<div class="w-full h-[520px] rounded-3xl overflow-hidden shadow-sm bg-surface-container/40" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_9" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_9');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  // Three.js Interactive Scroll-Driven Stylized Isometric Campus Scene
+// Warm palette:
+// Beige (#EDF0DA), Vanilla Custard (#F0DFAD), Khaki Beige (#A89B8C), Berry Crush (#AA4465), Toffee Brown (#8F5C38)
+
+const container = document.getElementById('three-campus-container') || document.body;
+const width = container.clientWidth || window.innerWidth;
+const height = container.clientHeight || 550;
+
+const scene = new THREE.Scene();
+scene.background = null; // transparent to show page bg
+
+// Isometric Orthographic Camera for crisp stylized architectural campus look
+const aspect = width / height;
+const d = 14;
+const camera = new THREE.OrthographicCamera(-d * aspect, d * aspect, d, -d, 1, 1000);
+camera.position.set(20, 22, 20);
+camera.lookAt(0, 0, 0);
+
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
+renderer.setSize(width, height);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+container.appendChild(renderer.domElement);
+
+// Lighting
+const ambientLight = new THREE.AmbientLight(0xF0DFAD, 0.85); // Vanilla Custard soft ambient
+scene.add(ambientLight);
+
+const dirLight = new THREE.DirectionalLight(0xFFFFFF, 0.9);
+dirLight.position.set(15, 25, 10);
+dirLight.castShadow = true;
+dirLight.shadow.mapSize.width = 1024;
+dirLight.shadow.mapSize.height = 1024;
+scene.add(dirLight);
+
+const warmFill = new THREE.PointLight(0xAA4465, 0.45, 50); // subtle Berry warmth
+warmFill.position.set(-10, 8, -5);
+scene.add(warmFill);
+
+// Materials using exact palette
+const matGround = new THREE.MeshLambertMaterial({ color: 0xEDF0DA });
+const matGrass = new THREE.MeshLambertMaterial({ color: 0xE2E7CA });
+const matPave = new THREE.MeshLambertMaterial({ color: 0xF0DFAD });
+const matWallBeige = new THREE.MeshLambertMaterial({ color: 0xFBF8F2 });
+const matWallKhaki = new THREE.MeshLambertMaterial({ color: 0xA89B8C });
+const matRoofBerry = new THREE.MeshLambertMaterial({ color: 0xAA4465 });
+const matWoodBrown = new THREE.MeshLambertMaterial({ color: 0x8F5C38 });
+const matGlass = new THREE.MeshLambertMaterial({ color: 0xDCE6CE });
+const matHighlight = new THREE.MeshLambertMaterial({ color: 0xF0DFAD });
+
+const campusGroup = new THREE.Group();
+scene.add(campusGroup);
+
+// 1. Campus Ground Base
+const groundGeo = new THREE.CylinderGeometry(18, 19, 0.8, 32);
+const groundMesh = new THREE.Mesh(groundGeo, matGround);
+groundMesh.position.y = -0.4;
+groundMesh.receiveShadow = true;
+campusGroup.add(groundMesh);
+
+// Pathways
+const pathGeo = new THREE.BoxGeometry(26, 0.05, 3.2);
+const pathMesh = new THREE.Mesh(pathGeo, matPave);
+pathMesh.position.set(0, 0.03, 0);
+pathMesh.rotation.y = 0.35;
+campusGroup.add(pathMesh);
+
+const pathGeo2 = new THREE.BoxGeometry(3, 0.05, 22);
+const pathMesh2 = new THREE.Mesh(pathGeo2, matPave);
+pathMesh2.position.set(1.5, 0.03, 0);
+pathMesh2.rotation.y = -0.4;
+campusGroup.add(pathMesh2);
+
+// 2. Central Library Building (Step 1 anchor)
+const libraryGroup = new THREE.Group();
+libraryGroup.position.set(-6, 0, -3.5);
+
+// Library steps & plinth
+const libBase = new THREE.Mesh(new THREE.BoxGeometry(7, 0.6, 6), matWallKhaki);
+libBase.position.y = 0.3;
+libraryGroup.add(libBase);
+
+// Main Body
+const libBody = new THREE.Mesh(new THREE.BoxGeometry(6, 3.2, 5.2), matWallBeige);
+libBody.position.y = 2.2;
+libBody.castShadow = true;
+libraryGroup.add(libBody);
+
+// Columns
+for (let i = -2; i <= 2; i += 1.3) {
+  const col = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 2.8, 12), matPave);
+  col.position.set(i, 2, 2.7);
+  col.castShadow = true;
+  libraryGroup.add(col);
+}
+
+// Classical Pediment / Gable Roof (Berry Crush)
+const roofGeo = new THREE.ConeGeometry(4.4, 1.8, 4);
+const libRoof = new THREE.Mesh(roofGeo, matRoofBerry);
+libRoof.position.set(0, 4.4, 0);
+libRoof.rotation.y = Math.PI / 4;
+libRoof.castShadow = true;
+libraryGroup.add(libRoof);
+
+// Small Clock / Crest
+const clock = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.1, 16), matHighlight);
+clock.position.set(0, 4, 2.65);
+clock.rotation.x = Math.PI / 2;
+libraryGroup.add(clock);
+
+campusGroup.add(libraryGroup);
+
+// 3. Science & CS Lab 2 (Step 2 anchor)
+const labGroup = new THREE.Group();
+labGroup.position.set(5.5, 0, -4.5);
+
+const labBase = new THREE.Mesh(new THREE.BoxGeometry(6.5, 4.5, 5), matWallBeige);
+labBase.position.y = 2.25;
+labBase.castShadow = true;
+labGroup.add(labBase);
+
+// Glass Ribbon Facade
+const glassBand = new THREE.Mesh(new THREE.BoxGeometry(6.6, 0.8, 5.1), matGlass);
+glassBand.position.y = 2.8;
+labGroup.add(glassBand);
+
+// Modern Flat Overhang Roof with Berry Trim
+const labRoof = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.4, 5.6), matRoofBerry);
+labRoof.position.y = 4.6;
+labGroup.add(labRoof);
+
+campusGroup.add(labGroup);
+
+// 4. Campus Canteen & Commons (Step 3 anchor)
+const canteenGroup = new THREE.Group();
+canteenGroup.position.set(1.5, 0, 6);
+
+const canBase = new THREE.Mesh(new THREE.BoxGeometry(6, 2.2, 4.5), matWallKhaki);
+canBase.position.y = 1.1;
+canteenGroup.add(canBase);
+
+const canRoof = new THREE.Mesh(new THREE.CylinderGeometry(3.6, 3.6, 0.3, 16), matPave);
+canRoof.position.y = 2.3;
+canteenGroup.add(canRoof);
+
+// Outdoor cafe umbrella in Berry Crush & Toffee
+const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.8), matWoodBrown);
+pole.position.set(3.8, 0.9, 0.5);
+canteenGroup.add(pole);
+const umbrella = new THREE.Mesh(new THREE.ConeGeometry(1.2, 0.6, 8), matRoofBerry);
+umbrella.position.set(3.8, 1.9, 0.5);
+canteenGroup.add(umbrella);
+
+campusGroup.add(canteenGroup);
+
+// Campus Trees & Foliage (Stylized poly spheres)
+const treeGeo = new THREE.DodecahedronGeometry(0.85);
+const treeMat1 = new THREE.MeshLambertMaterial({ color: 0x8F5C38 });
+const treeMat2 = new THREE.MeshLambertMaterial({ color: 0xA89B8C });
+const trunkGeo = new THREE.CylinderGeometry(0.12, 0.16, 1.2, 8);
+
+function createTree(x, z, scale, mat) {
+  const tGroup = new THREE.Group();
+  tGroup.position.set(x, 0, z);
+  const trunk = new THREE.Mesh(trunkGeo, treeMat1);
+  trunk.position.y = 0.6;
+  tGroup.add(trunk);
+  const foliage = new THREE.Mesh(treeGeo, mat);
+  foliage.position.y = 1.4 * scale;
+  foliage.scale.set(scale, scale * 1.2, scale);
+  foliage.castShadow = true;
+  tGroup.add(foliage);
+  campusGroup.add(tGroup);
+}
+
+createTree(-1.5, -4, 1.1, matPave);
+createTree(-3.5, 4.2, 0.9, matGrass);
+createTree(8.2, 1.5, 1.2, matGrass);
+createTree(-9.5, -1, 1.0, matPave);
+createTree(3.5, -7.5, 0.85, matGrass);
+
+// 5. Stylized Recognizable Lost & Found Items in the scene
+const itemBobList = [];
+
+// A. Lost Keys with Berry Keychain near Library
+const keysGroup = new THREE.Group();
+keysGroup.position.set(-3.2, 0.8, 1.2);
+const ring = new THREE.Mesh(new THREE.TorusGeometry(0.25, 0.05, 8, 16), matHighlight);
+const keyBlade = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.55, 0.04), matHighlight);
+keyBlade.position.set(0, -0.35, 0);
+const berryFob = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.45, 0.08), matRoofBerry);
+berryFob.position.set(0.28, -0.15, 0);
+keysGroup.add(ring);
+keysGroup.add(keyBlade);
+keysGroup.add(berryFob);
+// glowing marker pin above it
+const pinKeys = new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.6, 8), matRoofBerry);
+pinKeys.position.set(0, 1.1, 0);
+pinKeys.rotation.x = Math.PI;
+keysGroup.add(pinKeys);
+campusGroup.add(keysGroup);
+itemBobList.push({ obj: keysGroup, baseY: 0.8, speed: 2.2 });
+
+// B. Lost Student ID Card near Lab walkway
+const idGroup = new THREE.Group();
+idGroup.position.set(2.8, 0.6, -1.2);
+const idCard = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.42, 0.04), matWallBeige);
+idCard.rotation.x = 0.5;
+idCard.rotation.y = 0.4;
+const idPhoto = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.22, 0.05), matRoofBerry);
+idPhoto.position.set(-0.18, 0.04, 0.01);
+idCard.add(idPhoto);
+const lanyard = new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.03, 8, 16), matWoodBrown);
+lanyard.position.set(0.2, 0.3, 0);
+idGroup.add(idCard);
+idGroup.add(lanyard);
+const pinID = new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.6, 8), matRoofBerry);
+pinID.position.set(0, 1.1, 0);
+pinID.rotation.x = Math.PI;
+idGroup.add(pinID);
+campusGroup.add(idGroup);
+itemBobList.push({ obj: idGroup, baseY: 0.6, speed: 2.6 });
+
+// C. Lost Wireless Headphones near Canteen
+const hpGroup = new THREE.Group();
+hpGroup.position.set(-0.8, 0.7, 3.8);
+const hpBand = new THREE.Mesh(new THREE.TorusGeometry(0.38, 0.05, 8, 16, Math.PI), matWoodBrown);
+hpBand.rotation.z = Math.PI;
+const earcupL = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.12, 12), matRoofBerry);
+earcupL.position.set(-0.38, 0.08, 0);
+earcupL.rotation.z = Math.PI / 2;
+const earcupR = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.12, 12), matRoofBerry);
+earcupR.position.set(0.38, 0.08, 0);
+earcupR.rotation.z = Math.PI / 2;
+hpGroup.add(hpBand);
+hpGroup.add(earcupL);
+hpGroup.add(earcupR);
+const pinHP = new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.6, 8), matRoofBerry);
+pinHP.position.set(0, 1.1, 0);
+pinHP.rotation.x = Math.PI;
+hpGroup.add(pinHP);
+campusGroup.add(hpGroup);
+itemBobList.push({ obj: hpGroup, baseY: 0.7, speed: 1.8 });
+
+// D. Found Notebook on bench
+const bookGroup = new THREE.Group();
+bookGroup.position.set(4.2, 0.45, 3.2);
+const book = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.12, 0.75), matWoodBrown);
+const bookSpine = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.13, 0.76), matPave);
+bookSpine.position.set(-0.25, 0, 0);
+bookGroup.add(book);
+bookGroup.add(bookSpine);
+campusGroup.add(bookGroup);
+itemBobList.push({ obj: bookGroup, baseY: 0.45, speed: 2.0 });
+
+// Subtle Mouse Parallax & Scroll Camera Transition
+let mouseX = 0;
+let mouseY = 0;
+let targetScrollProgress = 0;
+let currentScrollProgress = 0;
+
+window.addEventListener('mousemove', (e) => {
+  mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+  mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+});
+
+window.addEventListener('scroll', () => {
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  targetScrollProgress = Math.min(Math.max(window.scrollY / Math.min(maxScroll, 1800), 0), 1);
+});
+
+// Resize handler
+window.addEventListener('resize', () => {
+  const w = container.clientWidth || window.innerWidth;
+  const h = container.clientHeight || 550;
+  const a = w / h;
+  camera.left = -d * a;
+  camera.right = d * a;
+  camera.top = d;
+  camera.bottom = -d;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+});
+
+// Render Animation Loop
+let clockTime = 0;
+function animate() {
+  requestAnimationFrame(animate);
+  clockTime += 0.02;
+
+  // Smooth scroll interpolation
+  currentScrollProgress += (targetScrollProgress - currentScrollProgress) * 0.08;
+
+  // Camera choreograph over the campus based on scroll
+  // Step 1 (0.0): Overview / Library focus
+  // Step 2 (0.5): Lab walkway focus
+  // Step 3 (1.0): Canteen & return reunion focus
+  const camBaseX = 20 - currentScrollProgress * 10;
+  const camBaseY = 22 - currentScrollProgress * 4;
+  const camBaseZ = 20 + currentScrollProgress * 8;
+  const lookX = -currentScrollProgress * 3;
+  const lookZ = currentScrollProgress * 4;
+
+  camera.position.x = camBaseX + mouseX * 1.5;
+  camera.position.y = camBaseY - mouseY * 1.2;
+  camera.position.z = camBaseZ;
+  camera.lookAt(lookX, 1.2, lookZ);
+
+  // Gentle float for lost item pins & markers
+  itemBobList.forEach((item, idx) => {
+    item.obj.position.y = item.baseY + Math.sin(clockTime * item.speed + idx) * 0.12;
+    item.obj.rotation.y += 0.012;
+  });
+
+  // Gentle base rotation
+  campusGroup.rotation.y = Math.sin(clockTime * 0.15) * 0.04;
+
+  renderer.render(scene, camera);
+}
+
+animate();
+
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_9 -->
+</div>
+<!-- Reduced Motion Fallback Banner (Initially Hidden) -->
+<div class="hidden absolute inset-0 bg-surface-container-high/90 backdrop-blur-sm z-10 flex-col items-center justify-center p-8 text-center" id="reducedMotionNotice">
+<div class="w-12 h-12 rounded-full bg-surface-container-lowest flex items-center justify-center text-secondary mb-3 shadow-sm">
+<span class="material-symbols-outlined text-2xl">motion_photos_off</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-secondary mb-1">Interactive Simulation Paused</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-md mb-4">Reduced motion mode enabled to preserve performance and accessibility standards. All interactive markers remain accessible.</p>
+<button class="px-4 py-2 rounded-xl bg-primary text-surface font-label-md text-label-md shadow-sm" id="resume3dBtn">Resume 3D View</button>
+</div>
+<!-- Scroll-Driven Story Indicator (3 Steps Overlay) -->
+<div class="relative z-20 w-full p-4 lg:p-6 bg-gradient-to-t from-surface-container via-surface-container/90 to-transparent">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Step 1 -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest/95 backdrop-blur-sm shadow-sm transition-all hover:bg-surface-container-lowest flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase font-bold text-primary">Step 01</span>
+<span class="material-symbols-outlined text-secondary text-lg">add_a_photo</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface text-base lg:text-lg">Report in seconds</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Snap a photo or describe unique markings. Student IDs and serials automatically shield personal tags.</p>
+</div>
+<!-- Step 2 -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest/95 backdrop-blur-sm shadow-sm transition-all hover:bg-surface-container-lowest flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase font-bold text-secondary">Step 02</span>
+<span class="material-symbols-outlined text-secondary text-lg">map</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface text-base lg:text-lg">Filter campus spots</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Filter by active buildings like Central Library, Science Hall 101, Canteen Block B, or athletic zones.</p>
+</div>
+<!-- Step 3 -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest/95 backdrop-blur-sm shadow-sm transition-all hover:bg-surface-container-lowest flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase font-bold text-tertiary">Step 03</span>
+<span class="material-symbols-outlined text-secondary text-lg">lock_person</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface text-base lg:text-lg">Safe verified handover</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Connect with university credentials. Verify matched security questions or collect at Campus Safety Desk 104.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Campus Listings Section -->
+<section class="w-full flex flex-col gap-6 py-8">
+<!-- Header with Filter Tabs and View Controls -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">dataset</span>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest font-bold">Catalog Feed</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-secondary">Recent Campus Activity</h2>
+</div>
+<!-- Segmented Tab Bar -->
+<div class="flex items-center p-1 rounded-2xl bg-surface-container-high self-start sm:self-auto">
+<button class="tab-btn px-4 py-2 rounded-xl font-label-md text-label-md transition-all bg-surface-container-lowest text-primary shadow-sm" data-filter="all">
+          All Items (48)
+        </button>
+<button class="tab-btn px-4 py-2 rounded-xl font-label-md text-label-md transition-all text-secondary hover:text-primary" data-filter="lost">
+          Lost (26)
+        </button>
+<button class="tab-btn px-4 py-2 rounded-xl font-label-md text-label-md transition-all text-secondary hover:text-primary" data-filter="found">
+          Found (22)
+        </button>
+<button class="tab-btn px-4 py-2 rounded-xl font-label-md text-label-md transition-all text-secondary hover:text-primary" data-filter="resolved">
+          Resolved (114)
+        </button>
+</div>
+</div>
+<!-- Live Grid Cards Container -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="listingsGrid">
+<!-- Card 1: Wireless Headphones (Lost) -->
+<article class="item-card flex flex-col rounded-2xl bg-surface-container-lowest overflow-hidden shadow-sm hover:shadow-md transition-all duration-200 group" data-category="lost">
+<div class="relative w-full aspect-[4/3] overflow-hidden bg-surface-container">
+<img alt="Sony WH-1000XM4 Wireless Headphones" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDf3P8nInHYOM9rKNT-VKX5Meie1xWvYy5XNh5IiYrUhgftlg02ZFBXNA_FpAxCkpDUVnM8LE7HsQBnTvyVkoklYXkztdDYd49HViakYjeA94o1FXDagQFgGdnGaFmeLKsWefgkzVVAnhy4Gbo6MNaqazClevTGdrUkHNGPxXX3NGpgGUL_7XBNyfSOOpLKkbEYI_RjMkaifB87iEtt5MrDvnAqifo9xCITeKPlx6OfZTw4c4Fh0IcOog"/>
+<div class="absolute top-3 left-3 flex items-center gap-1.5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm uppercase tracking-wider font-bold">
+              Lost
+            </span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-secondary font-label-sm text-label-sm">
+              Electronics
+            </span>
+</div>
+<div class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-inverse-surface/80 text-inverse-on-surface backdrop-blur-sm font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">schedule</span>
+<span>Today, 11:20 AM</span>
+</div>
+</div>
+<div class="p-5 flex flex-col flex-1 justify-between gap-4">
+<div class="flex flex-col gap-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors line-clamp-1">
+              Sony WH-1000XM4 Wireless Headphones
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+              Black matte finish with custom gold accent hinges. Left inside protective hard zip-case on study table.
+            </p>
+</div>
+<div class="pt-3 border-t-0 flex flex-col gap-3">
+<div class="flex items-center gap-2 p-2 rounded-xl bg-surface-container-low text-secondary font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-base shrink-0 text-primary">location_on</span>
+<span class="truncate">Central Library, 2nd Fl Commons</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Post #LF-8041</span>
+<a class="inline-flex items-center gap-1 font-label-md text-label-md text-primary hover:text-on-primary-fixed-variant transition-colors group-hover:translate-x-0.5" data-path="item-detail" href="#">
+<span>View Details</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 2: Student ID Card (Found) -->
+<article class="item-card flex flex-col rounded-2xl bg-surface-container-lowest overflow-hidden shadow-sm hover:shadow-md transition-all duration-200 group" data-category="found">
+<div class="relative w-full aspect-[4/3] overflow-hidden bg-surface-container">
+<img alt="University student ID card on classroom desk" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZe3k2TwoHhtVwcl1xnSpyzbt2Xy0rN0ITxSkQhNJehc8w-Zw1cOK19_y-pRfcG9GgUIhpUcNJAq36-zwaNi-bxbUqPWLGp4Xez-TR0-6jfXmEAJsf6WWf4vCPi2f7TAFpNCdJa9KOG6cBj9WVCYB_XeJuCKZjxr9LfpRbkpKBqLvV1zHdKNTwvOnERd2iFUOpoJxcBcKIIIc4VFz2gVpwNelnv478lfy_xO2q1TUcCd5FCyaYOPjhng"/>
+<div class="absolute top-3 left-3 flex items-center gap-1.5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary text-secondary-fixed font-label-sm text-label-sm uppercase tracking-wider font-bold">
+              Found
+            </span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-secondary font-label-sm text-label-sm">
+              Cards &amp; IDs
+            </span>
+</div>
+<div class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-inverse-surface/80 text-inverse-on-surface backdrop-blur-sm font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">schedule</span>
+<span>Today, 9:45 AM</span>
+</div>
+</div>
+<div class="p-5 flex flex-col flex-1 justify-between gap-4">
+<div class="flex flex-col gap-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors line-clamp-1">
+              Student ID Card (Sarah J. Chen)
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+              Attached to a deep blue woven campus lanyard. Found safely near Terminal 14 keyboard.
+            </p>
+</div>
+<div class="pt-3 border-t-0 flex flex-col gap-3">
+<div class="flex items-center gap-2 p-2 rounded-xl bg-surface-container-low text-secondary font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-base shrink-0 text-secondary">location_on</span>
+<span class="truncate">CS Lab 2, Row 4</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Post #LF-8038</span>
+<a class="inline-flex items-center gap-1 font-label-md text-label-md text-secondary hover:text-primary transition-colors group-hover:translate-x-0.5" data-path="item-detail" href="#">
+<span>Claim Card</span>
+<span class="material-symbols-outlined text-sm">badge</span>
+</a>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 3: Brass Keys + Lanyard (Lost) -->
+<article class="item-card flex flex-col rounded-2xl bg-surface-container-lowest overflow-hidden shadow-sm hover:shadow-md transition-all duration-200 group" data-category="lost">
+<div class="relative w-full aspect-[4/3] overflow-hidden bg-surface-container">
+<img alt="Brass dormitory keys on wooden table" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqjKVWNPKptmEwWYc0Qx8LFxBeUPt3oHUpW9_U6QwCEe61sKozSwh4O_2JEXu6Y00G3zkXY2P2N4-rOQoC3sxTPHsnwE1zQbLcz5JrdjUqTyFtNsI5RGQB5zfma-hH17GjYqkkWIkYwqpxxth_ROTamUINY6dke2KeO-nnBvYeckrTEvmrylTC8i_ofl0Aj15GxYYJ6T84htqSvhLvzM7M3gK1ysxCQLXCmKFbn_j4aocEWNWW0tW0nA"/>
+<div class="absolute top-3 left-3 flex items-center gap-1.5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm uppercase tracking-wider font-bold">
+              Lost
+            </span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-secondary font-label-sm text-label-sm">
+              Keys
+            </span>
+</div>
+<div class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-inverse-surface/80 text-inverse-on-surface backdrop-blur-sm font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">schedule</span>
+<span>Yesterday, 4:15 PM</span>
+</div>
+</div>
+<div class="p-5 flex flex-col flex-1 justify-between gap-4">
+<div class="flex flex-col gap-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors line-clamp-1">
+              Dorm Brass Keys + Amherst Lanyard
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+              Set of 3 dorm brass keys, mail locker fob, and red miniature USB drive attached to ring.
+            </p>
+</div>
+<div class="pt-3 border-t-0 flex flex-col gap-3">
+<div class="flex items-center gap-2 p-2 rounded-xl bg-surface-container-low text-secondary font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-base shrink-0 text-primary">location_on</span>
+<span class="truncate">Canteen Block B</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Post #LF-8029</span>
+<a class="inline-flex items-center gap-1 font-label-md text-label-md text-primary hover:text-on-primary-fixed-variant transition-colors group-hover:translate-x-0.5" data-path="item-detail" href="#">
+<span>View Details</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 4: Chemistry Notebook (Found) -->
+<article class="item-card flex flex-col rounded-2xl bg-surface-container-lowest overflow-hidden shadow-sm hover:shadow-md transition-all duration-200 group" data-category="found">
+<div class="relative w-full aspect-[4/3] overflow-hidden bg-surface-container">
+<img alt="Organic chemistry laboratory notebook and fountain pen" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8V5JVg1EFMNMCwEQ3KdzQGvDyzkpvBvjSvX03G7eayWRuq34xFhbFAVG3I3rDsMYFdTqKoJzsFhYOVOKkb3RAAa6UwvfaVPXa2ovhq0vhkbprjR0EVR3iIhqdTj38ziOSn5MHuIJkiHoiMjY4oPp4Tyd4MSepZygrO7BAvgaNLDNAu0QprhLFKVw4aWcr-_gyYcFGBCdUaKPB2LPH3wI9ChVusXM8g7pByg1So46fErTFi4H_7rFIHQ"/>
+<div class="absolute top-3 left-3 flex items-center gap-1.5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary text-secondary-fixed font-label-sm text-label-sm uppercase tracking-wider font-bold">
+              Found
+            </span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-secondary font-label-sm text-label-sm">
+              Books &amp; Notes
+            </span>
+</div>
+<div class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-inverse-surface/80 text-inverse-on-surface backdrop-blur-sm font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">schedule</span>
+<span>Oct 24</span>
+</div>
+</div>
+<div class="p-5 flex flex-col flex-1 justify-between gap-4">
+<div class="flex flex-col gap-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors line-clamp-1">
+              Organic Chemistry Laboratory Notebook
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+              Vintage cloth-bound hardcover notebook with experimental lab data and molecular schematics.
+            </p>
+</div>
+<div class="pt-3 border-t-0 flex flex-col gap-3">
+<div class="flex items-center gap-2 p-2 rounded-xl bg-surface-container-low text-secondary font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-base shrink-0 text-secondary">location_on</span>
+<span class="truncate">Science Hall 101</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Post #LF-7994</span>
+<a class="inline-flex items-center gap-1 font-label-md text-label-md text-secondary hover:text-primary transition-colors group-hover:translate-x-0.5" data-path="item-detail" href="#">
+<span>View Details</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</article>
+</div>
+<!-- Empty State Component (Hidden by default, triggered on empty filter results) -->
+<div class="hidden flex-col items-center justify-center p-12 rounded-3xl bg-surface-container text-center shadow-sm" id="emptyCatalogState">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest flex items-center justify-center text-secondary mb-4">
+<span class="material-symbols-outlined text-3xl">search_off</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-secondary mb-2">No Matching Campus Items Found</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mb-6">
+        We couldn't find items matching that query or category. Try broadening your keywords or report a new lost notice.
+      </p>
+<div class="flex items-center gap-3">
+<button class="px-5 py-2.5 rounded-xl bg-secondary text-surface font-label-lg text-label-lg shadow-sm" id="resetFilterBtn">
+          Clear Filters
+        </button>
+<a class="px-5 py-2.5 rounded-xl bg-primary text-surface font-label-lg text-label-lg shadow-sm" data-path="report-an-item" href="#">
+          Post an Alert
+        </a>
+</div>
+</div>
+<!-- Catalog Quick View Actions Bar -->
+<div class="flex flex-col sm:flex-row items-center justify-between pt-4 gap-4">
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-lg text-secondary">sync</span>
+<span>Catalog automatically synchronizes every 5 minutes with Desk 104 dispatch.</span>
+</div>
+<a class="inline-flex items-center gap-2 font-label-lg text-label-lg text-secondary hover:text-primary transition-colors" data-path="browse-catalog" href="#">
+<span>Explore All 48 Items in Full Archive</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</a>
+</div>
+</section>
+<!-- Interactive Campus Custody Map / Location Hub -->
+<section class="w-full py-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+<!-- Desk Hub Metadata -->
+<div class="lg:col-span-5 flex flex-col justify-between p-8 rounded-3xl bg-surface-container shadow-sm">
+<div class="flex flex-col gap-4">
+<div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-secondary-container/40 text-secondary">
+<span class="material-symbols-outlined text-base">local_police</span>
+<span class="font-label-md text-label-md font-semibold">Campus Custody Desk 104</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-secondary">Central Secure Transfer Facility</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            High-value articles (wallets, smart watches, payment cards, official IDs) are securely deposited in climate-controlled lockers inside Student Union Desk 104.
+          </p>
+<div class="space-y-3 pt-2">
+<div class="flex items-start gap-3 p-3 rounded-xl bg-surface-container-lowest/80 shadow-sm">
+<span class="material-symbols-outlined text-primary mt-0.5">schedule</span>
+<div>
+<span class="font-label-md text-label-md text-on-surface block">Dispatch &amp; Claim Hours</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Monday – Friday: 8:00 AM – 6:00 PM</span>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3 rounded-xl bg-surface-container-lowest/80 shadow-sm">
+<span class="material-symbols-outlined text-secondary mt-0.5">verified</span>
+<div>
+<span class="font-label-md text-label-md text-on-surface block">Verification Requirement</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">University SSO credentials or matching device passcode unlock</span>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-6 border-t-0 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider font-semibold">North Quad Branch</span>
+<a class="font-label-md text-label-md text-primary hover:underline inline-flex items-center gap-1" data-path="custody-guidelines" href="#">
+<span>Read Safekeeping Charter</span>
+<span class="material-symbols-outlined text-xs">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Campus Location Map View -->
+<div class="lg:col-span-7 rounded-3xl overflow-hidden shadow-sm relative min-h-[320px] flex flex-col justify-end">
+<div class="absolute inset-0 w-full h-full bg-cover bg-center" data-location="University Student Union, Campus Drive" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCSbEQ26oqGmvOL5pMA18Zk51hWNLmEms8cN0PX5yEcX5PVB0BuO-PiHV69B19iMELxZxM-LHL_OCgwP4VvZ8if82ubAoa0u_jTKGJS6WJoj4RTIYZqdx5f8Cp1mt5e36K6Abzw670V9dPheVh3hxiomPH_JtiJrv8DLZq8k1cKjZT8VhGQAkL0rl9BGxXohxhCnueYsUKAZfWGky9AKHUTuCBnLrEKN4yg31h9Pws0ZiN3wP_4R3pHIw')"></div>
+<div class="relative z-10 p-6 bg-gradient-to-t from-inverse-surface/90 via-inverse-surface/60 to-transparent text-inverse-on-surface">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary-container">Campus Safekeeping Zone</span>
+<span class="font-headline-sm text-headline-sm text-surface">Student Union Ground Level – Room 104</span>
+</div>
+<a class="px-4 py-2 rounded-xl bg-primary text-on-primary font-label-md text-label-md shadow-sm hover:bg-on-primary-fixed-variant transition-colors" href="#">
+              Get Walking Route
+            </a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Campus Trust & Safety Notice Banner -->
+<section class="w-full pt-4 pb-8">
+<div class="p-8 rounded-3xl bg-surface-container-high shadow-sm relative overflow-hidden">
+<!-- Decorative Backdrop Geometry -->
+<div class="absolute -right-12 -bottom-12 w-64 h-64 rounded-full bg-secondary-container/20 pointer-events-none blur-2xl"></div>
+<div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+<div class="md:col-span-8 flex flex-col gap-3">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-lowest text-secondary self-start">
+<span class="material-symbols-outlined text-sm text-primary">security</span>
+<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider">Zero Personal Data Exposure</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-secondary">
+            Collegiate Privacy &amp; In-Person Custody Shield
+          </h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl leading-relaxed">
+            Your university email, phone number, and student dormitory address are never shared publicly in listings. Handover appointments are automatically scheduled at authorized campus safety kiosks with staff supervision.
+          </p>
+</div>
+<div class="md:col-span-4 flex flex-col gap-3 sm:items-end">
+<a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-secondary text-surface font-label-lg text-label-lg shadow-sm hover:bg-on-secondary-fixed-variant transition-all" data-path="custody-guidelines" href="#">
+<span class="material-symbols-outlined text-lg">shield</span>
+<span>View Custody Guidelines</span>
+</a>
+<span class="font-label-sm text-label-sm text-on-surface-variant sm:text-right">Compliant with Collegiate Privacy Directive 2024</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Micro-Interactions Script -->
+<script>
+  (function initCampusDirectory() {
+    // 3D Motion Toggle Handler
+    const motionToggleBtn = document.getElementById('motionToggleBtn');
+    const motionToggleLabel = document.getElementById('motionToggleLabel');
+    const threejsWrapper = document.getElementById('threejsWrapper');
+    const reducedMotionNotice = document.getElementById('reducedMotionNotice');
+    const resume3dBtn = document.getElementById('resume3dBtn');
+
+    let isReducedMotion = false;
+
+    function setMotionState(reduced) {
+      isReducedMotion = reduced;
+      if (isReducedMotion) {
+        threejsWrapper.style.opacity = '0.15';
+        threejsWrapper.style.pointerEvents = 'none';
+        reducedMotionNotice.classList.remove('hidden');
+        reducedMotionNotice.classList.add('flex');
+        motionToggleLabel.textContent = '3D View: Reduced';
+      } else {
+        threejsWrapper.style.opacity = '1';
+        threejsWrapper.style.pointerEvents = 'auto';
+        reducedMotionNotice.classList.add('hidden');
+        reducedMotionNotice.classList.remove('flex');
+        motionToggleLabel.textContent = '3D View: Interactive';
+      }
+    }
+
+    if (motionToggleBtn) {
+      motionToggleBtn.addEventListener('click', () => {
+        setMotionState(!isReducedMotion);
+      });
+    }
+
+    if (resume3dBtn) {
+      resume3dBtn.addEventListener('click', () => {
+        setMotionState(false);
+      });
+    }
+
+    // Catalog Tabs & Search Filter
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const cards = document.querySelectorAll('.item-card');
+    const searchInput = document.getElementById('heroSearchInput');
+    const emptyState = document.getElementById('emptyCatalogState');
+    const resetFilterBtn = document.getElementById('resetFilterBtn');
+
+    let activeFilter = 'all';
+
+    function filterCards() {
+      const query = (searchInput ? searchInput.value.toLowerCase().trim() : '');
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const category = card.getAttribute('data-category');
+        const textContent = card.innerText.toLowerCase();
+
+        const matchesTab = (activeFilter === 'all') || (category === activeFilter);
+        const matchesQuery = query === '' || textContent.includes(query);
+
+        if (matchesTab && matchesQuery) {
+          card.classList.remove('hidden');
+          card.classList.add('flex');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+          card.classList.remove('flex');
+        }
+      });
+
+      if (emptyState) {
+        if (visibleCount === 0) {
+          emptyState.classList.remove('hidden');
+          emptyState.classList.add('flex');
+        } else {
+          emptyState.classList.add('hidden');
+          emptyState.classList.remove('flex');
+        }
+      }
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach(b => {
+          b.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+          b.classList.add('text-secondary');
+        });
+        btn.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+        btn.classList.remove('text-secondary');
+
+        activeFilter = btn.getAttribute('data-filter') || 'all';
+        filterCards();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        filterCards();
+      });
+    }
+
+    if (resetFilterBtn) {
+      resetFilterBtn.addEventListener('click', () => {
+        if (searchInput) searchInput.value = '';
+        activeFilter = 'all';
+        tabButtons.forEach((b, idx) => {
+          if (idx === 0) {
+            b.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+            b.classList.remove('text-secondary');
+          } else {
+            b.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+            b.classList.add('text-secondary');
+          }
+        });
+        filterCards();
+      });
+    }
+  })();
+</script></main><footer class="w-full bg-[#EDF0DA] border-t border-[#A89B8C]/20 py-12 text-[#8F5C38]"><div class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 md:grid-cols-4 gap-8"><div class="md:col-span-1"><div class="flex items-center gap-2.5 mb-3"><img alt="Campus Lost &amp; Found Logo" class="h-6 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1Va6iHVJP68tRXPAHsNwwiph5gXRPhDvIizhFQV1H57vcdaigasXkVXInq_dYgRvmj5uWvBRs36LYBECEUDSmhyneGTl6Ly-BywI2_HyuqVaKFFz0HEnv3XhIb7avj7XKvoJaAcyeDevNKlLcqFng3HyN0IC12xJdhcnE_LvwYU5vDwl9wK9tOHrE88wkKpCBWLbs1lVKMfNk1ixMTsXpJ4ewSRnBoDCxY6El0RYPCHblQgX4ndM3xpAH_0"/><span class="font-headline-sm text-headline-sm text-on-surface">Campus Commons</span></div><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">The official collegiate repository for reclaimed student possessions, academic items, and campus custody transfers.</p></div><div><h4 class="font-label-lg text-label-lg text-on-surface mb-3 uppercase tracking-wider">Campus Directory</h4><ul class="space-y-2 font-body-sm text-body-sm"><li class="flex items-center gap-2"><span class="material-symbols-outlined text-sm text-secondary">location_on</span><span>Student Union, Desk 104</span></li><li class="flex items-center gap-2"><span class="material-symbols-outlined text-sm text-secondary">schedule</span><span>Mon-Fri: 8:00 AM - 6:00 PM</span></li><li class="flex items-center gap-2"><span class="material-symbols-outlined text-sm text-secondary">call</span><span>Ext. 4092 (Campus Lines)</span></li></ul></div><div><h4 class="font-label-lg text-label-lg text-on-surface mb-3 uppercase tracking-wider">Security &amp; Custody</h4><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed mb-3">Valuables (laptops, wallets, government IDs) are transferred to Campus Public Safety headquarters after 72 unclaimed hours.</p><a class="font-label-md text-label-md text-primary hover:text-on-primary-fixed-variant underline inline-flex items-center gap-1" data-path="custody-guidelines" href="#">Custody Guidelines<span class="material-symbols-outlined text-xs">arrow_forward</span></a></div><div><h4 class="font-label-lg text-label-lg text-on-surface mb-3 uppercase tracking-wider">Privacy &amp; Shielding</h4><div class="p-3 rounded-lg bg-surface-container-high/60 border border-[#A89B8C]/20 mb-3"><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed text-xs">Personal identifiers, contact data, and item serial numbers remain shielded until identity ownership is matched.</p></div><p class="font-label-sm text-label-sm text-secondary/70">© 2024 University Facilities &amp; Campus Safety Board. All rights reserved.</p></div></div></footer></body></html>

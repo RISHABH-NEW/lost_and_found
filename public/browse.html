@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browse Found Items | Campus Lost &amp; Found</title>
+  <meta name="description" content="Browse verified found items on campus. Filter by category, location, and custody status." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Demo Role Switcher Bar -->
+  <aside class="role-banner" aria-label="Demo Role Switcher">
+    <div class="container role-banner-inner">
+      <div class="role-status-text">
+        Demo Mode: <strong id="roleBadgeCurrent">Student</strong>
+      </div>
+      <div class="role-switch-btns">
+        <button id="roleBtnStudent" class="role-btn active" onclick="switchDemoRole('student')" type="button">Student</button>
+        <button id="roleBtnHost" class="role-btn" onclick="switchDemoRole('host')" type="button">Campus Host</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Site Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-title">Campus Lost &amp; Found</span>
+        <span class="brand-subtitle">Student Retrieval &amp; Host Verification</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="browse.html" class="nav-link active">Browse Items</a>
+        <a href="report.html" class="nav-link">Report / Claim</a>
+        <a href="dashboard.html" class="nav-link">Host Dashboard</a>
+        <a href="login.html" class="nav-link">Login</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm nav-auth-btn">Login</a>
+        <a href="report.html" class="btn btn-primary btn-sm">Report Item</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="container" style="padding-top: 24px; padding-bottom: 48px;">
+    
+    <!-- Title & Privacy Intro -->
+    <section style="margin-bottom: 18px;">
+      <h1 style="font-size: 22px; margin-bottom: 4px; color: var(--text-main);">Browse Found Items</h1>
+      <p style="font-size: 13.5px; color: var(--text-muted); max-width: 680px; line-height: 1.5;">
+        Check items found across campus buildings and quads. For privacy and security, identifying marks and student contact details are kept hidden until reviewed by the host.
+      </p>
+    </section>
+
+    <!-- Search and Filter Box -->
+    <section class="form-card" style="padding: 16px 18px; margin-bottom: 18px;">
+      
+      <!-- Search Input -->
+      <div style="margin-bottom: 14px;">
+        <label for="catalogSearchInput">Search by Item Name or Keyword</label>
+        <div style="display: flex; gap: 8px;">
+          <input 
+            type="text" 
+            id="catalogSearchInput" 
+            class="input" 
+            placeholder="Type item name (e.g. Sony headphones, keys, student ID, calculator, water bottle)..." 
+            oninput="handleFilterChange()" 
+          />
+          <button class="btn btn-outline" onclick="clearFilters()" type="button" title="Reset all filters">
+            Clear Filters
+          </button>
+        </div>
+      </div>
+
+      <!-- Filters Grid: Category, Location, Status -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;">
+        
+        <!-- Category Filter -->
+        <div>
+          <label for="filterCategory">Category</label>
+          <select id="filterCategory" class="select" onchange="handleFilterChange()">
+            <option value="all">All Categories</option>
+            <option value="electronics">Electronics &amp; Gadgets</option>
+            <option value="keys">Keys &amp; Lanyards</option>
+            <option value="cards">Student IDs &amp; Cards</option>
+            <option value="books">Books &amp; Notebooks</option>
+            <option value="wallets">Wallets &amp; Bags</option>
+            <option value="clothing">Clothing &amp; Jackets</option>
+            <option value="other">Other Campus Items</option>
+          </select>
+        </div>
+
+        <!-- Campus Location Filter -->
+        <div>
+          <label for="filterLocation">Campus Building / Location</label>
+          <select id="filterLocation" class="select" onchange="handleFilterChange()">
+            <option value="all">All Locations</option>
+            <option value="Central Library">Central Library</option>
+            <option value="Science Complex">Science Complex / Labs</option>
+            <option value="Science Hall 101">Science Hall 101</option>
+            <option value="Student Union / Cafeteria">Student Union / Cafeteria</option>
+            <option value="Sports Arena / Gym">Sports Arena / Gym</option>
+            <option value="Dorms">Dormitory Quads</option>
+          </select>
+        </div>
+
+        <!-- Custody Status Filter -->
+        <div>
+          <label for="filterStatus">Status</label>
+          <select id="filterStatus" class="select" onchange="handleFilterChange()">
+            <option value="all">All Statuses</option>
+            <option value="In Custody">In Custody (Available to Claim)</option>
+            <option value="Under Verification">Under Verification (Claim in Review)</option>
+            <option value="Returned">Returned to Owner</option>
+          </select>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Count Summary -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 13px; color: var(--text-muted); flex-wrap: wrap; gap: 6px;">
+      <div>Showing <strong id="matchCount" style="color: var(--text-main);">0</strong> item(s)</div>
+      <div style="font-size: 12px; color: var(--primary);">
+        Safe Custody Desk: Library Room 104
+      </div>
+    </div>
+
+    <!-- Catalog Cards Grid -->
+    <section id="catalogGrid" class="cards-grid">
+      <!-- Dynamically populated from localStorage -->
+    </section>
+
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-col">
+          <h4 style="color: var(--text-main); font-size: 13px; margin-bottom: 6px;">Campus Lost &amp; Found</h4>
+          <p style="line-height: 1.5; margin-bottom: 8px;">
+            Items found on campus are kept securely at the Central Library Safety Desk (Room 104).
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="report.html?tab=found">Report Found Item</a></li>
+            <li><a href="report.html?tab=lost">Submit Lost Claim</a></li>
+            <li><a href="dashboard.html">Host Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Demo Details</h4>
+          <ul>
+            <li>Front-end prototype running with <code>localStorage</code></li>
+            <li>Data is stored strictly in this browser session</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Campus Lost and Found Portal • College Project Demo</span>
+        <span>Saved in browser localStorage</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    let debounceTimer = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Check query parameter ?q=
+      const urlParams = new URLSearchParams(window.location.search);
+      const q = urlParams.get('q');
+      if (q) {
+        document.getElementById('catalogSearchInput').value = q;
+      }
+      renderCatalog();
+    });
+
+    function handleFilterChange() {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => {
+        renderCatalog();
+      }, 100);
+    }
+
+    function clearFilters() {
+      document.getElementById('catalogSearchInput').value = '';
+      document.getElementById('filterCategory').value = 'all';
+      document.getElementById('filterLocation').value = 'all';
+      document.getElementById('filterStatus').value = 'all';
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalogGrid');
+      const countEl = document.getElementById('matchCount');
+      if (!grid) return;
+
+      const q = (document.getElementById('catalogSearchInput').value || '').trim().toLowerCase();
+      const cat = document.getElementById('filterCategory').value;
+      const loc = document.getElementById('filterLocation').value;
+      const stat = document.getElementById('filterStatus').value;
+
+      // Notice: getAllItems(false) provides PUBLIC data only (no phone, no email, no secret marks)
+      const allItems = getAllItems(false);
+
+      // Check if catalog is completely empty first
+      if (allItems.length === 0) {
+        if (countEl) countEl.textContent = '0';
+        grid.innerHTML = `
+          <div style="grid-column: 1 / -1; background: #ffffff; border: 1px dashed var(--border-color); border-radius: var(--radius-sm); padding: 36px 18px; text-align: center;">
+            <h3 style="font-size: 16px; margin-bottom: 6px; color: var(--text-main);">No found items listed yet</h3>
+            <p style="color: var(--text-muted); font-size: 13px; max-width: 480px; margin: 0 auto 16px;">
+              The catalog is currently empty. If you lost an item on campus, you can file an ownership claim inquiry now, or report an item you found.
+            </p>
+            <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
+              <a href="report.html?tab=lost" class="btn btn-primary btn-sm">
+                Submit Lost Item Claim
+              </a>
+              <a href="report.html?tab=found" class="btn btn-outline btn-sm">
+                Report Found Item
+              </a>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const filtered = allItems.filter(item => {
+        if (q) {
+          const titleMatch = item.title.toLowerCase().includes(q);
+          const descMatch = item.publicDescription.toLowerCase().includes(q);
+          const idMatch = item.id.toLowerCase().includes(q);
+          const locMatch = item.location.toLowerCase().includes(q);
+          if (!titleMatch && !descMatch && !idMatch && !locMatch) return false;
+        }
+
+        if (cat !== 'all' && item.category !== cat) return false;
+        if (loc !== 'all' && !item.location.includes(loc)) return false;
+        if (stat !== 'all' && item.status !== stat) return false;
+
+        return true;
+      });
+
+      if (countEl) countEl.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column: 1 / -1; background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 32px 18px; text-align: center;">
+            <h3 style="font-size: 15px; margin-bottom: 4px; color: var(--text-main);">No matching items found</h3>
+            <p style="color: var(--text-muted); font-size: 13px; max-width: 420px; margin: 0 auto 14px;">
+              Try adjusting your search terms or clearing filters. If you lost an item that is not listed here, you can submit an ownership claim inquiry.
+            </p>
+            <a href="report.html?tab=lost" class="btn btn-primary btn-sm">
+              Submit Lost Item Claim
+            </a>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        let badgeClass = 'badge-in-custody';
+        if (item.status === 'Under Verification') badgeClass = 'badge-under-verification';
+        if (item.status === 'Returned') badgeClass = 'badge-returned';
+
+        return `
+          <article class="item-card">
+            <div class="card-img-wrap">
+              <img src="${item.imagePath}" alt="${item.title}" onerror="this.src='https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?w=600&auto=format&fit=crop&q=80'" />
+              <div class="card-status-overlay">
+                <span class="badge ${badgeClass}">${item.status}</span>
+                <span class="badge badge-category">${formatCategory(item.category)}</span>
+              </div>
+              <div class="card-date-overlay">
+                ${formatRelativeTime(item.createdAt || item.date)}
+              </div>
+            </div>
+
+            <div class="card-body">
+              <div>
+                <h3 class="card-title">${item.title}</h3>
+                <p class="card-desc">${item.publicDescription}</p>
+                <div class="card-meta">
+                  Location: <strong>${item.location}</strong>
+                </div>
+              </div>
+
+              <div class="card-footer">
+                <span class="card-id">#${item.id}</span>
+                <a href="item.html?id=${item.id}" class="btn btn-outline btn-sm">
+                  View Details &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+  </script>
+</body>
+</html>

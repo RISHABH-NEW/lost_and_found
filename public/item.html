@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Item Details | Campus Lost &amp; Found</title>
+  <meta name="description" content="View verified campus lost and found item details, custody location, and submit an ownership claim." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Demo Role Switcher Bar -->
+  <aside class="role-banner" aria-label="Demo Role Switcher">
+    <div class="container role-banner-inner">
+      <div class="role-status-text">
+        Demo Mode: <strong id="roleBadgeCurrent">Student</strong>
+      </div>
+      <div class="role-switch-btns">
+        <button id="roleBtnStudent" class="role-btn active" onclick="switchDemoRole('student')" type="button">Student</button>
+        <button id="roleBtnHost" class="role-btn" onclick="switchDemoRole('host')" type="button">Campus Host</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Site Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-title">Campus Lost &amp; Found</span>
+        <span class="brand-subtitle">Student Retrieval &amp; Host Verification</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="browse.html" class="nav-link">Browse Items</a>
+        <a href="report.html" class="nav-link">Report / Claim</a>
+        <a href="dashboard.html" class="nav-link">Host Dashboard</a>
+        <a href="login.html" class="nav-link">Login</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm nav-auth-btn">Login</a>
+        <a href="browse.html" class="btn btn-outline btn-sm">
+          &larr; Back to Catalog
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="container" style="padding-top: 24px; padding-bottom: 48px;">
+    
+    <div id="itemDetailWrapper">
+      <!-- Loading placeholder -->
+      <div id="loadingState" style="text-align: center; padding: 40px; background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
+        <p style="font-size: 14px; color: var(--text-muted);">Loading item details...</p>
+      </div>
+
+      <!-- Loaded Content -->
+      <div id="itemContent" style="display: none;">
+        
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" style="font-size: 13px; color: var(--text-light); margin-bottom: 14px; display: flex; align-items: center; gap: 6px;">
+          <a href="browse.html">Catalog</a>
+          <span>/</span>
+          <span id="breadcrumbCategory" style="color: var(--text-main); font-weight: 600;">Category</span>
+          <span>/</span>
+          <span id="breadcrumbId" style="font-family: var(--font-mono); font-weight: 600;">#FD-0000</span>
+        </nav>
+
+        <!-- Two Column Layout -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 22px; margin-bottom: 24px;">
+          
+          <!-- Left Column: Item Image & Custody Point -->
+          <div>
+            <div style="width: 100%; height: 280px; border-radius: var(--radius-sm); overflow: hidden; background: var(--bg-subtle); border: 1px solid var(--border-subtle); margin-bottom: 14px;">
+              <img id="itemMainImage" src="" alt="Found item photograph" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?w=600&auto=format&fit=crop&q=80'" />
+            </div>
+
+            <!-- Custody Location Card -->
+            <div style="background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 14px;">
+              <h3 style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-light); margin-bottom: 4px;">
+                Current Custody Desk
+              </h3>
+              <p id="itemCustodyPoint" style="font-size: 13.5px; font-weight: 600; color: var(--text-main); line-height: 1.4; margin-bottom: 4px;">
+                Central Library Room 104
+              </p>
+              <p style="font-size: 12px; color: var(--text-muted); line-height: 1.4;">
+                Physical item is kept securely by campus staff. Photo ID and approved verification required for collection.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Column: Item Information & Claim Action -->
+          <div style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 10px; flex-wrap: wrap;">
+                <span id="itemStatusBadge" class="badge badge-in-custody">In Custody</span>
+                <span id="itemCategoryBadge" class="badge badge-category">Category</span>
+                <span id="itemIdBadge" style="font-size: 11px; font-family: var(--font-mono); color: var(--text-light); margin-left: auto;">#FD-0000</span>
+              </div>
+
+              <h1 id="itemTitle" style="font-size: 20px; line-height: 1.3; margin-bottom: 12px; color: var(--text-main);">
+                Item Title
+              </h1>
+
+              <!-- Location & Date Specs -->
+              <div style="background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 16px;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 13px;">
+                  <div>
+                    <span style="display: block; font-size: 11px; text-transform: uppercase; color: var(--text-light); font-weight: 600;">Location Found</span>
+                    <strong id="itemLocation" style="color: var(--text-main);">Location</strong>
+                    <span id="itemLocationDetail" style="display: block; font-size: 12px; color: var(--text-muted);">Detail</span>
+                  </div>
+                  <div>
+                    <span style="display: block; font-size: 11px; text-transform: uppercase; color: var(--text-light); font-weight: 600;">Date &amp; Time</span>
+                    <strong id="itemDate" style="color: var(--text-main);">Date</strong>
+                    <span id="itemTimeFrame" style="display: block; font-size: 12px; color: var(--text-muted);">Time</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Public Description -->
+              <div style="margin-bottom: 16px;">
+                <h3 style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-light); margin-bottom: 4px;">Public General Description</h3>
+                <p id="itemDescription" style="font-size: 13.5px; color: var(--text-muted); line-height: 1.5;">
+                  Description text
+                </p>
+              </div>
+
+              <!-- Privacy Notice -->
+              <div class="notice-box notice-privacy" style="margin-bottom: 18px; padding: 10px 14px;">
+                <div style="font-size: 13px; font-weight: 600; color: var(--text-main); margin-bottom: 2px;">Confidential Identifying Marks Shielded</div>
+                <div style="font-size: 12px; color: var(--text-muted); line-height: 1.4;">
+                  Serial numbers, engravings, stickers, and contents are kept confidential from this public page. Claimants must independently describe them to prove ownership.
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Area -->
+            <div id="itemActionArea" style="border-top: 1px solid var(--border-subtle); padding-top: 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+              <div>
+                <span style="font-size: 12px; color: var(--text-muted); display: block;">Is this your item?</span>
+                <strong style="font-size: 13px; color: var(--text-main);">Submit proof to claim ownership</strong>
+              </div>
+
+              <button id="btnOpenClaim" class="btn btn-primary btn-sm" onclick="openClaimModal()" type="button">
+                Claim This Item
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- CLAIM MODAL SPECIFIC TO THIS ITEM -->
+  <div id="itemClaimModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-content" style="max-width: 540px;">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalClaimItemTitle" style="font-size: 16px;">Claim This Item</h3>
+          <span style="font-size: 12px; color: var(--text-light);">Submit proof of ownership for host review</span>
+        </div>
+        <button class="close-modal-btn" onclick="closeModal('itemClaimModal')" type="button" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="itemQuickClaimForm" onsubmit="handleQuickClaimSubmit(event)">
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px; line-height: 1.45;">
+          To verify you are the genuine owner, provide hidden details (e.g. engravings, stickers, lockscreen photo, or exact contents) that are not visible on the public listing.
+        </p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="modalClaimantName">Your Full Name *</label>
+            <input type="text" id="modalClaimantName" class="input" required placeholder="e.g. David Kim" />
+          </div>
+
+          <div class="form-group">
+            <label for="modalClaimantEmail">Campus Email *</label>
+            <input type="email" id="modalClaimantEmail" class="input" required placeholder="e.g. d.kim@campus.edu" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="modalClaimantPhone">Phone Number *</label>
+            <input type="tel" id="modalClaimantPhone" class="input" required placeholder="e.g. (555) 019-4411" />
+          </div>
+
+          <div class="form-group">
+            <label for="modalLossDate">Date You Lost It *</label>
+            <input type="date" id="modalLossDate" class="input" required />
+          </div>
+        </div>
+
+        <div class="form-group" style="background: #f8fafc; border: 1px solid var(--border-color); border-left: 3px solid var(--primary); border-radius: var(--radius-sm); padding: 12px;">
+          <label for="modalOwnershipProof" style="color: var(--text-main);">
+            Private Proof of Ownership *
+          </label>
+          <textarea id="modalOwnershipProof" class="textarea" required placeholder="Describe private details only the owner knows: scratches, stickers, serial number, lockscreen wallpaper, passcode, contents..."></textarea>
+          <div class="form-help" style="color: var(--primary); font-size: 11px;">
+            Visible ONLY to the Campus Host. The Host matches this against confidential records.
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('itemClaimModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">
+            Submit Verification Claim
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SUCCESS CONFIRMATION MODAL -->
+  <div id="itemSuccessModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-content" style="max-width: 440px; text-align: center;">
+      <h3 style="font-size: 17px; margin-bottom: 8px; color: var(--text-main);">Claim Logged Successfully</h3>
+      <p id="successModalText" style="font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 16px;">
+        Your ownership proof has been saved into the Host review queue.
+      </p>
+      <div style="display: flex; justify-content: center; gap: 8px;">
+        <a href="dashboard.html" class="btn btn-primary btn-sm">View Host Queue</a>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('itemSuccessModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-col">
+          <h4 style="color: var(--text-main); font-size: 13px; margin-bottom: 6px;">Campus Lost &amp; Found</h4>
+          <p style="line-height: 1.5; margin-bottom: 8px;">
+            Host-managed custody desk at Central Library Room 104.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="browse.html">Browse Items</a></li>
+            <li><a href="report.html?tab=found">Report Found Item</a></li>
+            <li><a href="dashboard.html">Host Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Privacy</h4>
+          <ul>
+            <li>Confidential marks hidden from public view</li>
+            <li>Data stored in browser localStorage</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Campus Lost and Found Portal • College Project Demo</span>
+        <span>Saved in browser localStorage</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    let currentItem = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const itemId = urlParams.get('id');
+
+      const today = new Date().toISOString().split('T')[0];
+      const lossDateInput = document.getElementById('modalLossDate');
+      if (lossDateInput) lossDateInput.value = today;
+
+      if (!itemId) {
+        showNotFound();
+        return;
+      }
+
+      // Notice: getItemById(itemId, false) requests PUBLIC data only (no private proof, no finder phone/email)
+      currentItem = getItemById(itemId, false);
+
+      if (!currentItem) {
+        showNotFound();
+      } else {
+        renderItemDetails(currentItem);
+      }
+    });
+
+    function showNotFound() {
+      const wrapper = document.getElementById('itemDetailWrapper');
+      wrapper.innerHTML = `
+        <div style="text-align: center; padding: 40px 20px; background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
+          <h2 style="font-size: 17px; margin-bottom: 6px; color: var(--text-main);">Item Not Found</h2>
+          <p style="color: var(--text-muted); font-size: 13px; max-width: 400px; margin: 0 auto 16px;">
+            The requested item record was not found in storage. It may have been cleared or the reference ID is invalid.
+          </p>
+          <a href="browse.html" class="btn btn-primary btn-sm">Browse All Found Items</a>
+        </div>
+      `;
+    }
+
+    function renderItemDetails(item) {
+      document.getElementById('loadingState').style.display = 'none';
+      document.getElementById('itemContent').style.display = 'block';
+
+      // Breadcrumb & title
+      document.getElementById('breadcrumbCategory').textContent = formatCategory(item.category);
+      document.getElementById('breadcrumbId').textContent = '#' + item.id;
+      document.getElementById('itemIdBadge').textContent = '#' + item.id;
+      document.getElementById('itemTitle').textContent = item.title;
+
+      // Badges
+      const statusBadge = document.getElementById('itemStatusBadge');
+      statusBadge.textContent = item.status;
+      statusBadge.className = 'badge ' + (item.status === 'Returned' ? 'badge-returned' : (item.status === 'Under Verification' ? 'badge-under-verification' : 'badge-in-custody'));
+
+      document.getElementById('itemCategoryBadge').textContent = formatCategory(item.category);
+
+      // Specs
+      document.getElementById('itemLocation').textContent = item.location;
+      document.getElementById('itemLocationDetail').textContent = item.locationDetail || 'Standard campus grounds';
+      document.getElementById('itemDate').textContent = formatSimpleDate(item.date);
+      document.getElementById('itemTimeFrame').textContent = item.timeFrame ? `${item.timeFrame} timeframe` : 'Timeframe not specified';
+      document.getElementById('itemDescription').textContent = item.publicDescription;
+      document.getElementById('itemCustodyPoint').textContent = item.custodyPoint || 'Central Library Room 104 Custody Desk';
+
+      // Image
+      const img = document.getElementById('itemMainImage');
+      img.src = item.imagePath || 'https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?w=600&auto=format&fit=crop&q=80';
+      img.alt = item.title;
+
+      // Action button state
+      const btn = document.getElementById('btnOpenClaim');
+      if (item.status === 'Returned') {
+        btn.disabled = true;
+        btn.textContent = 'Item Already Returned';
+        btn.className = 'btn btn-outline btn-sm';
+        btn.style.cursor = 'not-allowed';
+      }
+    }
+
+    function openClaimModal() {
+      if (!currentItem) return;
+      document.getElementById('modalClaimItemTitle').textContent = `Claim #${currentItem.id}: ${currentItem.title}`;
+      openModal('itemClaimModal');
+    }
+
+    function handleQuickClaimSubmit(e) {
+      e.preventDefault();
+      if (!currentItem) return;
+
+      const claimantName = document.getElementById('modalClaimantName').value;
+      const claimantEmail = document.getElementById('modalClaimantEmail').value;
+      const claimantPhone = document.getElementById('modalClaimantPhone').value;
+      const approxLossDate = document.getElementById('modalLossDate').value;
+      const ownershipProof = document.getElementById('modalOwnershipProof').value;
+
+      if (!claimantName.trim() || !claimantEmail.trim() || !claimantPhone.trim() || !ownershipProof.trim()) {
+        showToast('Please fill out all required fields.', 'error');
+        return;
+      }
+
+      try {
+        const newClaim = addLostClaim({
+          itemId: currentItem.id,
+          itemTitle: currentItem.title,
+          category: currentItem.category,
+          approxLossLocation: currentItem.location,
+          approxLossDate: approxLossDate,
+          publicSummary: `Claim submitted for item #${currentItem.id}`,
+          ownershipProof: ownershipProof,
+          claimantName: claimantName,
+          claimantEmail: claimantEmail,
+          claimantPhone: claimantPhone
+        });
+
+        closeModal('itemClaimModal');
+
+        document.getElementById('successModalText').innerHTML = `
+          Your claim for <strong>"${currentItem.title}"</strong> has been logged under reference <strong>#${newClaim.id}</strong>.<br/>
+          Status: <span class="badge badge-under-verification">Pending Verification</span><br/><br/>
+          The Campus Host will evaluate your proof against confidential intake records. You can switch to the Host Dashboard to test the review workflow.
+        `;
+        openModal('itemSuccessModal');
+        showToast('Claim submitted for host review', 'success');
+
+        // Update current item status on page
+        currentItem = getItemById(currentItem.id, false);
+        renderItemDetails(currentItem);
+      } catch (err) {
+        showToast('Error filing claim: ' + err.message, 'error');
+      }
+    }
+  </script>
+</body>
+</html>

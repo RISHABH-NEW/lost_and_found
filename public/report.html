@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report or Claim | Campus Lost &amp; Found</title>
+  <meta name="description" content="Report a found item or file a lost property claim with host-verified ownership proof." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Demo Role Switcher Bar -->
+  <aside class="role-banner" aria-label="Demo Role Switcher">
+    <div class="container role-banner-inner">
+      <div class="role-status-text">
+        Demo Mode: <strong id="roleBadgeCurrent">Student</strong>
+      </div>
+      <div class="role-switch-btns">
+        <button id="roleBtnStudent" class="role-btn active" onclick="switchDemoRole('student')" type="button">Student</button>
+        <button id="roleBtnHost" class="role-btn" onclick="switchDemoRole('host')" type="button">Campus Host</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Site Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-title">Campus Lost &amp; Found</span>
+        <span class="brand-subtitle">Student Retrieval &amp; Host Verification</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="browse.html" class="nav-link">Browse Items</a>
+        <a href="report.html" class="nav-link active">Report / Claim</a>
+        <a href="dashboard.html" class="nav-link">Host Dashboard</a>
+        <a href="login.html" class="nav-link">Login</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm nav-auth-btn">Login</a>
+        <a href="dashboard.html" class="btn btn-outline btn-sm">Host Dashboard</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="container" style="padding-top: 24px; padding-bottom: 48px;">
+    
+    <!-- Title & Instructions -->
+    <section style="margin-bottom: 18px;">
+      <h1 style="font-size: 22px; margin-bottom: 4px; color: var(--text-main);">Report or Claim an Item</h1>
+      <p style="font-size: 13.5px; color: var(--text-muted); max-width: 700px; line-height: 1.5;">
+        Whether you found someone’s belongings or lost your own, use the forms below. For safety, personal phone numbers and private identifying proof are kept strictly confidential for the Campus Host.
+      </p>
+    </section>
+
+    <!-- Tab Selector -->
+    <div class="tabs-nav" role="tablist">
+      <button id="tabFoundBtn" class="tab-btn active" onclick="switchTab('found')" type="button" role="tab" aria-selected="true">
+        1. Report a Found Item
+      </button>
+      <button id="tabLostBtn" class="tab-btn" onclick="switchTab('lost')" type="button" role="tab" aria-selected="false">
+        2. File a Lost Item Claim
+      </button>
+    </div>
+
+    <!-- TAB 1: FOUND ITEM REPORT FORM -->
+    <section id="foundSection" class="form-card" role="tabpanel">
+      <div style="margin-bottom: 18px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 12px;">
+        <h2 style="font-size: 16px; color: var(--text-main); margin-bottom: 4px;">Found Item Intake Form</h2>
+        <p style="font-size: 13px; color: var(--text-muted);">
+          Thank you for turning in a lost item! Enter broad details for the public catalog, plus private identifying details that help the host verify genuine owners.
+        </p>
+      </div>
+
+      <form id="foundItemForm" onsubmit="handleFoundSubmit(event)">
+        <!-- Basic Info -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="foundTitle">Item Name *</label>
+            <input type="text" id="foundTitle" class="input" required placeholder="e.g. TI-84 Plus Graphing Calculator, Keys on Lanyard" />
+            <div class="form-help">A concise, ordinary name for what was found.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="foundCategory">Category *</label>
+            <select id="foundCategory" class="select" required>
+              <option value="electronics">Electronics &amp; Gadgets</option>
+              <option value="keys">Keys &amp; Lanyards</option>
+              <option value="cards">Student IDs &amp; Cards</option>
+              <option value="books">Books &amp; Notebooks</option>
+              <option value="wallets">Wallets &amp; Bags</option>
+              <option value="clothing">Clothing &amp; Jackets</option>
+              <option value="other">Other Campus Item</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Location Info -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="foundLocation">Campus Building / Zone *</label>
+            <select id="foundLocation" class="select" required>
+              <option value="Central Library">Central Library</option>
+              <option value="Science Complex">Science Complex / Labs</option>
+              <option value="Science Hall 101">Science Hall 101</option>
+              <option value="Student Union / Cafeteria">Student Union / Cafeteria</option>
+              <option value="Sports Arena / Gym">Sports Arena / Gym</option>
+              <option value="Engineering Quad">Engineering Quad</option>
+              <option value="Dorms">Dormitory Courtyard</option>
+              <option value="Other Campus Grounds">Other Campus Grounds</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="foundLocationDetail">Specific Location Detail</label>
+            <input type="text" id="foundLocationDetail" class="input" placeholder="e.g. 2nd floor quiet study desk #14, near window" />
+          </div>
+        </div>
+
+        <!-- Date & Time -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="foundDate">Date Found *</label>
+            <input type="date" id="foundDate" class="input" required />
+          </div>
+
+          <div class="form-group">
+            <label for="foundTimeFrame">Approximate Timeframe *</label>
+            <select id="foundTimeFrame" class="select" required>
+              <option value="Morning">Morning (8 AM - 12 PM)</option>
+              <option value="Afternoon">Afternoon (12 PM - 5 PM)</option>
+              <option value="Evening">Evening (5 PM - 10 PM)</option>
+              <option value="Night">Night</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- General Public Description -->
+        <div class="form-group">
+          <label for="foundPublicDesc">General Description *</label>
+          <textarea id="foundPublicDesc" class="textarea" required placeholder="Describe the broad appearance (e.g. 'Black over-ear headphones in hard case' or 'Set of keys on woven campus lanyard'). Do NOT disclose hidden engravings or contents."></textarea>
+          <div class="form-help">Visible in the public catalog so students know what has been found.</div>
+        </div>
+
+        <!-- Private Identifying Details (Host Only) -->
+        <div class="form-group" style="background: #f8fafc; border: 1px solid var(--border-color); border-left: 3px solid var(--primary); border-radius: var(--radius-sm); padding: 14px;">
+          <label for="foundPrivateDetails" style="color: var(--text-main);">
+            Private Identifying Details (Visible ONLY to Campus Host) *
+          </label>
+          <textarea id="foundPrivateDetails" class="textarea" required placeholder="Describe secret identifying details: stamped room number (#314B), keychain charm, stickers, scratch locations, lockscreen photo, or inside contents."></textarea>
+          <div class="form-help privacy-alert">
+            Confidential: Shielded from public listings. The Campus Host uses this to verify claimants.
+          </div>
+        </div>
+
+        <!-- Custody Point -->
+        <div class="form-group">
+          <label for="foundCustodyPoint">Campus Custody Desk *</label>
+          <select id="foundCustodyPoint" class="select" required>
+            <option value="Campus Safety Custody Desk - Central Library Room 104">Campus Safety Custody Desk - Central Library Room 104</option>
+            <option value="Science Building Reception Desk">Science Building Reception Desk</option>
+            <option value="Student Union Information Kiosk, 1st Floor">Student Union Information Kiosk, 1st Floor</option>
+            <option value="Athletic Center Equipment Desk">Athletic Center Equipment Desk</option>
+          </select>
+          <div class="form-help">Please hand in the physical item to this custody desk for safekeeping.</div>
+        </div>
+
+        <!-- Optional Photo Upload with Live Preview -->
+        <div class="form-group">
+          <label for="foundPhotoFile">Item Photo (Optional)</label>
+          <div class="photo-upload-container">
+            <input type="file" id="foundPhotoFile" accept="image/*" onchange="handlePhotoUpload(this)" style="display: none;" />
+            <div style="display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('foundPhotoFile').click()">
+                Choose Photo
+              </button>
+              <span style="font-size: 12px; color: var(--text-light);">Select any image from your device. Shows preview below.</span>
+            </div>
+
+            <!-- Live Photo Preview -->
+            <div id="foundPhotoPreviewWrap" class="photo-preview-wrap">
+              <img id="foundPhotoPreviewImg" class="photo-preview-img" src="" alt="Preview of found item" />
+              <div class="photo-preview-info">
+                <strong>Photo Preview Ready</strong>
+                <span id="foundPhotoFileName">Image selected. It will be saved with this report.</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="resetPhotoPreview()" style="color: var(--danger); border-color: var(--danger-border);" title="Remove photo">
+                Remove
+              </button>
+            </div>
+          </div>
+          <div class="form-help">A photo helps the owner recognize their item in the public catalog.</div>
+        </div>
+
+        <!-- Finder Contact Info (Host Only) -->
+        <div style="background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 20px;">
+          <h3 style="font-size: 13px; margin-bottom: 4px; color: var(--text-main);">Finder Contact Details (Confidential to Host)</h3>
+          <p style="font-size: 12px; color: var(--text-light); margin-bottom: 12px;">
+            Visible only to campus desk staff in case they have a question about the location. Never shown publicly.
+          </p>
+
+          <div class="form-row">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="finderName">Your Name *</label>
+              <input type="text" id="finderName" class="input" required placeholder="e.g. Marcus Vance" />
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="finderEmail">Campus Email *</label>
+              <input type="email" id="finderEmail" class="input" required placeholder="e.g. m.vance@campus.edu" />
+            </div>
+          </div>
+
+          <div class="form-row" style="margin-top: 12px;">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="finderPhone">Phone Number (Optional)</label>
+              <input type="tel" id="finderPhone" class="input" placeholder="e.g. (555) 019-2834" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+          <button type="reset" class="btn btn-outline" onclick="resetPhotoPreview()">Clear Form</button>
+          <button type="submit" class="btn btn-primary">
+            Submit Found Item Report
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- TAB 2: LOST ITEM CLAIM FORM -->
+    <section id="lostSection" class="form-card" style="display: none;" role="tabpanel">
+      <div style="margin-bottom: 18px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 12px;">
+        <h2 style="font-size: 16px; color: var(--text-main); margin-bottom: 4px;">Lost Item Claim Form</h2>
+        <p style="font-size: 13px; color: var(--text-muted);">
+          Lost something on campus? Submit a claim with proof of ownership. The Campus Host verifies your details before approving any return.
+        </p>
+      </div>
+
+      <form id="lostClaimForm" onsubmit="handleClaimSubmit(event)">
+        <!-- Hidden target ID if pre-filled from item page -->
+        <input type="hidden" id="claimTargetId" value="" />
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="claimItemTitle">Item Description / Name *</label>
+            <input type="text" id="claimItemTitle" class="input" required placeholder="e.g. Sony WH-1000XM4 Headphones, Dorm Keys, Water Bottle" />
+            <div class="form-help">Enter the item name or catalog reference ID if known.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="claimCategory">Category *</label>
+            <select id="claimCategory" class="select" required>
+              <option value="keys">Keys &amp; Lanyards</option>
+              <option value="electronics">Electronics &amp; Gadgets</option>
+              <option value="cards">Student IDs &amp; Cards</option>
+              <option value="books">Books &amp; Notebooks</option>
+              <option value="wallets">Wallets &amp; Bags</option>
+              <option value="clothing">Clothing &amp; Jackets</option>
+              <option value="other">Other Campus Item</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="claimLossLocation">Approximate Location Lost *</label>
+            <input type="text" id="claimLossLocation" class="input" required placeholder="e.g. Science Complex 2nd floor, or Central Library" />
+          </div>
+
+          <div class="form-group">
+            <label for="claimLossDate">Approximate Date Lost *</label>
+            <input type="date" id="claimLossDate" class="input" required />
+          </div>
+        </div>
+
+        <!-- General Description -->
+        <div class="form-group">
+          <label for="claimSummary">General Description *</label>
+          <textarea id="claimSummary" class="textarea" required placeholder="General description of what you were doing when it was lost and its overall appearance."></textarea>
+        </div>
+
+        <!-- Ownership Proof (Crucial for Host Verification) -->
+        <div class="form-group" style="background: #f8fafc; border: 1px solid var(--border-color); border-left: 3px solid var(--primary); border-radius: var(--radius-sm); padding: 14px;">
+          <label for="claimOwnershipProof" style="color: var(--text-main);">
+            Private Details Proving Ownership (Crucial for Host Approval) *
+          </label>
+          <textarea id="claimOwnershipProof" class="textarea" required placeholder="Describe private details only the genuine owner would know: stamped dorm room number, stickers, scratches, lockscreen photo, or exact inside contents."></textarea>
+          <div class="form-help privacy-alert">
+            Confidential: Visible ONLY to the Campus Host. The Host matches this against secret records before approving handover.
+          </div>
+        </div>
+
+        <!-- Claimant Contact Info -->
+        <div style="background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 20px;">
+          <h3 style="font-size: 13px; margin-bottom: 4px; color: var(--text-main);">Claimant Student Contact Details (Confidential)</h3>
+          <p style="font-size: 12px; color: var(--text-light); margin-bottom: 12px;">
+            The Campus Host will use these contact details to notify you when verification is approved for pickup.
+          </p>
+
+          <div class="form-row">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="claimantName">Your Full Name *</label>
+              <input type="text" id="claimantName" class="input" required placeholder="e.g. David Kim" />
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="claimantEmail">Campus Email *</label>
+              <input type="email" id="claimantEmail" class="input" required placeholder="e.g. d.kim@campus.edu" />
+            </div>
+          </div>
+
+          <div class="form-row" style="margin-top: 12px;">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="claimantPhone">Phone Number *</label>
+              <input type="tel" id="claimantPhone" class="input" required placeholder="e.g. (555) 019-4411" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+          <button type="reset" class="btn btn-outline">Clear Form</button>
+          <button type="submit" class="btn btn-primary">
+            Submit Ownership Claim
+          </button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Clear Confirmation Modal -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-content" style="max-width: 480px; text-align: center;">
+      <h3 id="confirmModalTitle" style="font-size: 17px; margin-bottom: 8px; color: var(--text-main);">Submission Received</h3>
+      <div id="confirmModalBody" style="font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 20px;">
+        <!-- Filled dynamically -->
+      </div>
+      <div style="display: flex; justify-content: center; gap: 10px;">
+        <a id="confirmModalActionBtn" href="browse.html" class="btn btn-primary btn-sm">Browse Items</a>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('confirmModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-col">
+          <h4 style="color: var(--text-main); font-size: 13px; margin-bottom: 6px;">Campus Lost &amp; Found</h4>
+          <p style="line-height: 1.5; margin-bottom: 8px;">
+            Host-managed intake and verified student custody desk at Library Room 104.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="browse.html">Browse Items</a></li>
+            <li><a href="dashboard.html">Host Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Storage Note</h4>
+          <ul>
+            <li>Saved in browser <code>localStorage</code></li>
+            <li>Cross-device reports require a shared backend database</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Campus Lost and Found Portal • College Project Demo</span>
+        <span>Saved in browser localStorage</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    let uploadedPhotoBase64 = '';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Set today's date as default on date pickers
+      const today = new Date().toISOString().split('T')[0];
+      const foundDate = document.getElementById('foundDate');
+      const claimDate = document.getElementById('claimLossDate');
+      if (foundDate) foundDate.value = today;
+      if (claimDate) claimDate.value = today;
+
+      // Check URL params (?tab=found or ?tab=lost, ?item=FD-XXXX)
+      const urlParams = new URLSearchParams(window.location.search);
+      const tab = urlParams.get('tab');
+      if (tab === 'lost') {
+        switchTab('lost');
+      } else {
+        switchTab('found');
+      }
+
+      const itemId = urlParams.get('item');
+      if (itemId) {
+        document.getElementById('claimTargetId').value = itemId;
+        const item = getItemById(itemId, false);
+        if (item) {
+          document.getElementById('claimItemTitle').value = `${item.title} (#${item.id})`;
+          document.getElementById('claimCategory').value = item.category;
+          switchTab('lost');
+        }
+      }
+    });
+
+    function switchTab(tabName) {
+      const foundBtn = document.getElementById('tabFoundBtn');
+      const lostBtn = document.getElementById('tabLostBtn');
+      const foundSec = document.getElementById('foundSection');
+      const lostSec = document.getElementById('lostSection');
+
+      if (tabName === 'lost') {
+        foundBtn.classList.remove('active');
+        foundBtn.setAttribute('aria-selected', 'false');
+        lostBtn.classList.add('active');
+        lostBtn.setAttribute('aria-selected', 'true');
+        foundSec.style.display = 'none';
+        lostSec.style.display = 'block';
+      } else {
+        lostBtn.classList.remove('active');
+        lostBtn.setAttribute('aria-selected', 'false');
+        foundBtn.classList.add('active');
+        foundBtn.setAttribute('aria-selected', 'true');
+        lostSec.style.display = 'none';
+        foundSec.style.display = 'block';
+      }
+    }
+
+    async function handlePhotoUpload(input) {
+      if (input.files && input.files[0]) {
+        try {
+          const file = input.files[0];
+          uploadedPhotoBase64 = await readImageFileAsDataUrl(file);
+          const previewWrap = document.getElementById('foundPhotoPreviewWrap');
+          const previewImg = document.getElementById('foundPhotoPreviewImg');
+          const fileNameEl = document.getElementById('foundPhotoFileName');
+          previewImg.src = uploadedPhotoBase64;
+          if (fileNameEl) {
+            fileNameEl.textContent = `${file.name} (~${Math.round(file.size / 1024)} KB)`;
+          }
+          previewWrap.style.display = 'flex';
+          showToast('Photo preview loaded', 'info');
+        } catch (err) {
+          showToast(err.message, 'error');
+          input.value = '';
+        }
+      }
+    }
+
+    function resetPhotoPreview() {
+      uploadedPhotoBase64 = '';
+      const input = document.getElementById('foundPhotoFile');
+      if (input) input.value = '';
+      const previewWrap = document.getElementById('foundPhotoPreviewWrap');
+      if (previewWrap) previewWrap.style.display = 'none';
+      showToast('Photo removed', 'info');
+    }
+
+    // Handle Found Item Report Submission
+    function handleFoundSubmit(e) {
+      e.preventDefault();
+
+      const title = document.getElementById('foundTitle').value;
+      const category = document.getElementById('foundCategory').value;
+      const location = document.getElementById('foundLocation').value;
+      const locationDetail = document.getElementById('foundLocationDetail').value;
+      const date = document.getElementById('foundDate').value;
+      const timeFrame = document.getElementById('foundTimeFrame').value;
+      const publicDescription = document.getElementById('foundPublicDesc').value;
+      const privateDetails = document.getElementById('foundPrivateDetails').value;
+      const custodyPoint = document.getElementById('foundCustodyPoint').value;
+      const finderName = document.getElementById('finderName').value;
+      const finderEmail = document.getElementById('finderEmail').value;
+      const finderPhone = document.getElementById('finderPhone').value;
+
+      if (!title.trim() || !publicDescription.trim() || !privateDetails.trim() || !finderName.trim() || !finderEmail.trim()) {
+        showToast('Please fill out all required fields.', 'error');
+        return;
+      }
+
+      try {
+        const newItem = addFoundItem({
+          title,
+          category,
+          location,
+          locationDetail,
+          date,
+          timeFrame,
+          publicDescription,
+          privateDetails,
+          custodyPoint,
+          imagePath: uploadedPhotoBase64 || '',
+          finderName,
+          finderEmail,
+          finderPhone
+        });
+
+        // Show clear confirmation modal
+        document.getElementById('confirmModalTitle').textContent = 'Found Item Report Received';
+        document.getElementById('confirmModalBody').innerHTML = `
+          <p style="margin-bottom: 8px;">Your report has been logged under reference <strong>#${newItem.id}</strong>.</p>
+          <p style="margin-bottom: 8px;"><strong>Public summary:</strong> "${newItem.title}" is now visible in the catalog so the owner can spot it.</p>
+          <p style="color: var(--primary); font-size: 12px; margin-bottom: 12px;">
+            <strong>Confidentiality active:</strong> Your private notes and contact details are hidden from the public catalog and saved only for the Host verification desk.
+          </p>
+          <div style="background: var(--bg-subtle); border: 1px solid var(--border-subtle); padding: 8px 12px; border-radius: var(--radius-sm); font-size: 12px;">
+            <strong>Next step:</strong> Please drop off the item at: <em>${newItem.custodyPoint}</em>.
+          </div>
+        `;
+        document.getElementById('confirmModalActionBtn').textContent = 'View in Catalog';
+        document.getElementById('confirmModalActionBtn').href = `item.html?id=${newItem.id}`;
+
+        openModal('confirmModal');
+        document.getElementById('foundItemForm').reset();
+        resetPhotoPreview();
+        showToast('Found item reported successfully', 'success');
+      } catch (err) {
+        showToast('Error saving report: ' + err.message, 'error');
+      }
+    }
+
+    // Handle Lost Item Claim Submission
+    function handleClaimSubmit(e) {
+      e.preventDefault();
+
+      const itemId = document.getElementById('claimTargetId').value;
+      const itemTitle = document.getElementById('claimItemTitle').value;
+      const category = document.getElementById('claimCategory').value;
+      const approxLossLocation = document.getElementById('claimLossLocation').value;
+      const approxLossDate = document.getElementById('claimLossDate').value;
+      const publicSummary = document.getElementById('claimSummary').value;
+      const ownershipProof = document.getElementById('claimOwnershipProof').value;
+      const claimantName = document.getElementById('claimantName').value;
+      const claimantEmail = document.getElementById('claimantEmail').value;
+      const claimantPhone = document.getElementById('claimantPhone').value;
+
+      if (!itemTitle.trim() || !ownershipProof.trim() || !claimantName.trim() || !claimantEmail.trim() || !claimantPhone.trim()) {
+        showToast('Please fill out all required fields, including proof of ownership and contact info.', 'error');
+        return;
+      }
+
+      try {
+        const newClaim = addLostClaim({
+          itemId: itemId || 'General Inquiry',
+          itemTitle,
+          category,
+          approxLossLocation,
+          approxLossDate,
+          publicSummary,
+          ownershipProof,
+          claimantName,
+          claimantEmail,
+          claimantPhone
+        });
+
+        // Show clear confirmation modal
+        document.getElementById('confirmModalTitle').textContent = 'Ownership Claim Submitted';
+        document.getElementById('confirmModalBody').innerHTML = `
+          <p style="margin-bottom: 8px;">Your claim has been logged under reference <strong>#${newClaim.id}</strong>.</p>
+          <p style="margin-bottom: 8px;"><strong>Status:</strong> <span class="badge badge-under-verification">Pending Verification</span></p>
+          <p style="color: var(--text-muted); font-size: 12px; margin-bottom: 12px;">
+            The Campus Host will evaluate your proof against confidential finder records. You will receive an update at <strong>${newClaim.claimantEmail}</strong>.
+          </p>
+          <div style="background: var(--bg-subtle); border: 1px solid var(--border-subtle); padding: 8px 12px; border-radius: var(--radius-sm); font-size: 12px;">
+            <strong>Demo tip:</strong> Switch to the <strong>Campus Host</strong> role at the top to inspect how the host compares your proof and approves or rejects claims.
+          </div>
+        `;
+        document.getElementById('confirmModalActionBtn').textContent = 'Open Host Dashboard';
+        document.getElementById('confirmModalActionBtn').href = 'dashboard.html';
+
+        openModal('confirmModal');
+        document.getElementById('lostClaimForm').reset();
+        showToast('Claim submitted for verification', 'success');
+      } catch (err) {
+        showToast('Error saving claim: ' + err.message, 'error');
+      }
+    }
+  </script>
+</body>
+</html>
